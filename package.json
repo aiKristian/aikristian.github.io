@@ -23,7 +23,7 @@
   },
   "homepage": "https://aikristian.com/",
   "devDependencies": {
-    "@fontsource/inter": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@tailwindcss/cli": "^4.3.5",
     "htmlhint": "^1.1.4",
