@@ -3,10 +3,11 @@ import AxeBuilder from '@axe-core/playwright';
 
 const pages = ['/', '/apps/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/trayectoria/'];
 
-test('El énfasis de la portada comparte la segunda línea con «ese niño»', async ({ page }) => {
+test('El énfasis de la portada comparte la segunda línea con «nuevo por»', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   const title = page.getByRole('heading', { level: 1 });
+  await expect(title).toHaveAccessibleName('Siempre hay algo nuevo por descubrir.');
   const layout = await title.evaluate(heading => {
     const word = heading.querySelector('em');
     const phrase = document.createRange();
@@ -15,7 +16,7 @@ test('El énfasis de la portada comparte la segunda línea con «ese niño»', a
     const accent = word.getBoundingClientRect();
     return {
       emphasis: parseFloat(getComputedStyle(word).fontSize) / parseFloat(getComputedStyle(heading).fontSize),
-      sameLine: accent.top < bounds.bottom && accent.bottom > bounds.top,
+      sameLine: Math.abs(accent.top + accent.height / 2 - bounds.top - bounds.height / 2) < bounds.height / 2,
       fits: accent.right <= document.documentElement.clientWidth,
     };
   });
@@ -64,7 +65,7 @@ for (const path of pages) {
     expect.soft(issues).toEqual([]);
     await brand.click();
     await expect(page).toHaveURL(/\/(#inicio)?$/);
-    await expect(page.getByRole('heading', { name: /Sigo siendo/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Siempre hay algo/ })).toBeVisible();
     expect(errors).toEqual([]);
   });
 }

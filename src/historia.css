@@ -95,6 +95,8 @@
 }
 
 .story-cover {
+  --cover-title-size: min(5.65vw, 6.5rem);
+
   position: relative;
   isolation: isolate;
   min-height: clamp(42vw, 100svh - 5.8vw, 57vw);
@@ -299,9 +301,13 @@
 }
 
 .story-intro h1 {
-  font: 400 min(7vw, 8rem)/1.08 Anton, sans-serif;
+  font: 400 var(--cover-title-size, min(7vw, 8rem))/1.08 Anton, sans-serif;
   letter-spacing: -0.02em;
   margin: 1.75rem 0 0.58em;
+}
+
+.story-cover h1 span {
+  white-space: nowrap;
 }
 
 .story-intro h1 span {
@@ -564,6 +570,8 @@
   }
 
   .story-cover .story-intro {
+    --cover-title-size: min(9.4vw, 4.5rem);
+
     padding-inline: var(--gutter);
   }
 
@@ -576,7 +584,7 @@
   }
 
   .story-intro h1 {
-    font-size: min(11.75vw, 5.8rem);
+    font-size: var(--cover-title-size, min(11.75vw, 5.8rem));
     margin-top: 0.85rem;
   }
 
