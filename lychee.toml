@@ -1,0 +1,2 @@
+# Las interfaces internas de las dependencias usan su propia raíz de recursos.
+exclude_path = ["(^|/)node_modules/"]
