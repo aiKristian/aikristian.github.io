@@ -1,20 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="logoTitle">
-  <title id="logoTitle">AIK</title>
-  <defs>
-    <linearGradient id="aikGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#c0c1ff" />
-      <stop offset="100%" stop-color="#45dfa4" />
-    </linearGradient>
-  </defs>
-  <text
-    x="90"
-    y="118"
-    text-anchor="middle"
-    dominant-baseline="middle"
-    font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
-    font-size="76"
-    font-weight="900"
-    letter-spacing="-0.06em"
-    fill="url(#aikGrad)"
-  >AIK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">aiKristiaN · Yelmo del guardián</title>
+  <path fill="#221942" d="M32 5 47 17Q56 12 63 2q-1 14-10 23l-2 20-19 17L13 45l-2-20Q2 16 1 2q7 10 16 15Z"/>
+  <path fill="#7750bd" d="m32 9 12 10-12 7-12-7Z"/>
+  <path fill="#c6abee" d="M32 9v13l-12-3Z"/>
+  <path fill="#ab89ea" d="M5 10q8 9 23 17l-11-2Q10 20 5 10m54 0q-8 9-23 17l11-2q7-5 12-15"/>
+  <path fill="#9164d1" d="M15 34l8 5 5 15-12-11Zm34 0-8 5-5 15 12-11Z"/>
+  <path fill="#bcf9ec" d="m14 28 18 4 18-4-15 9-3 17-3-17Z"/>
 </svg>

@@ -23,6 +23,7 @@
   }
 
   if (navToggle && navMenu) {
+    document.documentElement.classList.add('menu-ready');
     navToggle.addEventListener('click', function () {
       var expanded = navToggle.getAttribute('aria-expanded') === 'true';
       setNavOpen(!expanded);
@@ -37,7 +38,10 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setNavOpen(false);
+      if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        setNavOpen(false);
+        navToggle.focus();
+      }
     });
 
     window.addEventListener('resize', function () {
@@ -85,6 +89,23 @@
   var backTop = document.getElementById('stitch-back-top');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  var sceneToggle = document.querySelector('.scene-toggle');
+  if (sceneToggle) {
+    var cover = sceneToggle.closest('.story-cover');
+    var guardian = cover.querySelector('.story-scene img');
+    // Reutiliza la misma imagen adaptable para desplazar solo el cielo.
+    var clouds = guardian.cloneNode(false);
+    clouds.alt = '';
+    clouds.className = 'story-clouds';
+    guardian.after(clouds);
+    sceneToggle.addEventListener('click', function () {
+      var paused = cover.classList.toggle('is-paused');
+      sceneToggle.setAttribute('aria-label', paused ? 'Reanudar animación' : 'Pausar animación');
+    });
+    sceneToggle.hidden = false;
+    cover.classList.add('scene-ready');
+  }
+
   function updateScrollBar() {
     if (!bar || reduceMotion) return;
     var doc = document.documentElement;
@@ -127,7 +148,7 @@
 
   var nodes = document.querySelectorAll('.motion-reveal');
   if (nodes.length) {
-    if (reduceMotion) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
       nodes.forEach(function (el) {
         el.classList.add('is-visible');
       });
@@ -143,6 +164,7 @@
         },
         { rootMargin: '0px 0px -5% 0px', threshold: 0.06 }
       );
+      document.documentElement.classList.add('reveal-enabled');
       nodes.forEach(function (el) {
         obs.observe(el);
       });

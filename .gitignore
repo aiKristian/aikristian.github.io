@@ -11,3 +11,10 @@ node_modules/
 !.cursor/skills/
 .cursor/skills/*
 !.cursor/skills/**/*
+
+# Resultados locales de pruebas de navegador
+/test-results/
+/playwright-report/
+
+# Exportación estática local
+/dist/

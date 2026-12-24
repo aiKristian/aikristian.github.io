@@ -1,0 +1,245 @@
+@keyframes stitch-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stitch-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stitch-aurora {
+  0%,
+  100% {
+    opacity: 0.38;
+  }
+
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes stitch-orb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(3%, -4%) scale(1.06);
+  }
+
+  66% {
+    transform: translate(-2%, 2%) scale(0.98);
+  }
+}
+
+@keyframes stitch-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.nav-enter {
+  animation: stitch-nav-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-motion-stack > * {
+  opacity: 0;
+  animation: stitch-fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-motion-stack > *:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+.hero-motion-stack > *:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.hero-motion-stack > *:nth-child(3) {
+  animation-delay: 0.26s;
+}
+
+.hero-motion-stack > *:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.stitch-hero-aurora {
+  animation: stitch-aurora 14s ease-in-out infinite;
+}
+
+.reveal-enabled .motion-reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-enabled .motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-stagger-children > *:nth-child(1) {
+  transition-delay: 0s;
+}
+
+.motion-stagger-children > *:nth-child(2) {
+  transition-delay: 0.07s;
+}
+
+.motion-stagger-children > *:nth-child(3) {
+  transition-delay: 0.14s;
+}
+
+.motion-stagger-children > *:nth-child(4) {
+  transition-delay: 0.21s;
+}
+
+.motion-stagger-children > *:nth-child(5) {
+  transition-delay: 0.28s;
+}
+
+.motion-stagger-children > *:nth-child(6) {
+  transition-delay: 0.35s;
+}
+
+.motion-stagger-children > *:nth-child(7) {
+  transition-delay: 0.42s;
+}
+
+.motion-stagger-children > *:nth-child(8) {
+  transition-delay: 0.49s;
+}
+
+.stitch-card-lift {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.stitch-card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -12px rgb(192 193 255 / 12%);
+}
+
+.stitch-orb {
+  animation: stitch-orb-drift 18s ease-in-out infinite;
+}
+
+.stitch-orb-delay {
+  animation-delay: -6s;
+}
+
+.stitch-gradient-text-animated {
+  background-size: 200% auto !important;
+  animation: stitch-gradient-shift 8s ease-in-out infinite;
+}
+
+.stitch-hero-img {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.stitch-hero-img-wrap:hover .stitch-hero-img {
+  transform: scale(1.03);
+}
+
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 8%);
+  background: rgb(23 31 51 / 60%);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #c7c4d7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-enter,
+  .hero-motion-stack > *,
+  .stitch-hero-aurora,
+  .stitch-orb,
+  .stitch-orb-delay,
+  .stitch-gradient-text-animated {
+    animation: none !important;
+  }
+
+  .nav-enter,
+  .hero-motion-stack > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .motion-stagger-children > * {
+    transition-delay: 0s !important;
+  }
+
+  .stitch-card-lift:hover {
+    transform: none;
+  }
+
+  .portfolio-button:hover,
+  .portfolio-capability-card:hover,
+  .portfolio-case-card:hover,
+  .system-node:hover {
+    transform: none;
+  }
+
+  .stitch-hero-img-wrap:hover .stitch-hero-img {
+    transform: none;
+  }
+
+  .stitch-scroll-track {
+    display: none !important;
+  }
+
+  .stitch-cta-shine::after {
+    display: none;
+  }
+
+  .stack-icon-wrap {
+    transition: none !important;
+  }
+
+  .group:hover .stack-icon-wrap {
+    transform: none !important;
+  }
+
+  #stitch-back-top {
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#c2bbd3" />
+    <title>Swipe Gallery AI para Android | aiKristiaN</title>
+    <meta name="description" content="Revisa tus fotos con gestos configurables, recibe sugerencias locales y confirma los cambios antes de aplicarlos." />
+    <link rel="canonical" href="https://aikristian.com/swipe-gallery-ai/" />
+    <link rel="icon" href="/logo-aik.svg?v=08a2541eb844" type="image/svg+xml" />
+    <link rel="preload" href="/files/anton-latin-400-normal.woff2?v=d0fa07ff63dd" as="font" type="font/woff2" crossorigin="" />
+    <link rel="stylesheet" href="/portfolio.css?v=80ead9e29643" />
+    <script src="/portfolio.js?v=bd30614b264f" defer></script>
+  </head>
+  <body class="story gallery-page">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <!-- header:src/headers.mjs -->
+    <header class="story-nav">
+      <a href="/" class="story-brand" aria-label="aiKristiaN · Volver al inicio">
+        <img src="/logo-aik.svg?v=08a2541eb844" width="48" height="48" alt="" />
+        <span><b>ai</b>KristiaN</span>
+      </a>
+      <button id="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <svg class="nav-toggle-icon--open" width="24" height="24" aria-hidden="true"><path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="2" /></svg>
+        <svg class="nav-toggle-icon--close" width="24" height="24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4" stroke="currentColor" stroke-width="2" /></svg>
+      </button>
+      <nav id="nav-menu" aria-label="Principal">
+        <a href="/#historia">Mi historia</a>
+        <a href="/#pasiones">Pasiones</a>
+        <a href="/apps/" aria-current="location">Creaciones</a>
+        <a href="/#contact" class="story-link">Contacto
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" /></svg>
+        </a>
+      </nav>
+    </header>
+    <!-- /header -->
+    <main id="contenido">
+      <section class="app-cover" aria-labelledby="titulo">
+        <div class="story-intro">
+          <p class="story-label">Swipe Gallery AI · Android</p>
+          <h1 id="titulo"><span>Ordena tus fotos</span><br /><span><em>con un gesto.</em></span></h1>
+          <p>Revisa una foto a la vez. Desliza para elegir qué hacer y confirma los cambios cuando termines.</p>
+          <div class="story-actions">
+            <a class="story-link story-link--primary" href="#ayuda">Ver guía de uso
+              <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" /></svg>
+            </a>
+            <a class="story-link" href="#soporte">Soporte</a>
+          </div>
+        </div>
+        <div class="photo-stack" aria-hidden="true">
+          <img src="/images/historia/atari.webp?v=91e47f7df317" alt="" width="960" height="640" />
+          <img src="/images/historia/cancha.webp?v=6483700e6a71" alt="" width="960" height="640" />
+          <div class="story-frame">
+            <img src="/images/historia/patagonia.webp?v=977563bd0f4d" alt="" width="820" height="1025" fetchpriority="high" />
+            <svg viewBox="0 0 80 80" aria-hidden="true"><use href="/images/historia/destellos.svg?v=831144391661#chapter-stars" /></svg>
+          </div>
+        </div>
+      </section>
+      <section class="app-guide" id="ayuda">
+        <p class="story-label">Guía de uso</p>
+        <h2>Tu primera revisión</h2>
+        <p>Prueba con unas pocas fotos. Al deslizar, la app guarda tu decisión en una cola. <strong>Nada se borra al deslizar.</strong></p>
+        <ol>
+          <li>
+            <h3>Elige tus fotos</h3>
+            <p>Toca <strong>Seleccionar imágenes</strong> y luego <strong>Elegir imágenes</strong>. Elige hasta 100 fotos con el selector de Android y toca <strong>Iniciar revisión</strong>.</p>
+            <details>
+              <summary>Ver selección</summary>
+              <img loading="lazy" src="/images/swipe-gallery-ai/02-picker.png?v=26116146e5b7" width="1080" height="2400" alt="Pantalla Seleccionar imágenes con las pestañas Fotos y Álbumes arriba y el botón Elegir imágenes abajo." />
+            </details>
+          </li>
+          <li>
+            <h3>Clasifica con gestos</h3>
+            <p>Con los gestos iniciales, desliza a la <strong>izquierda</strong> para mantener la foto o a la <strong>derecha</strong> para marcarla para la papelera. Si te equivocas, toca <strong>Deshacer</strong>.</p>
+            <details>
+              <summary>Ver revisión</summary>
+              <img loading="lazy" src="/images/swipe-gallery-ai/03-review.png?v=4d66c108f5aa" width="1080" height="2400" alt="Pantalla de revisión con las acciones bajo la foto y la flecha para deshacer junto a Finalizar." />
+            </details>
+          </li>
+          <li>
+            <h3>Confirma en la cola</h3>
+            <p>Toca <strong>Finalizar</strong> y revisa la <strong>Cola de acciones</strong>. Toca una foto para cambiar su acción o la × para quitarla de la cola. Cuando estés listo, toca <strong>Confirmar cambios</strong>.</p>
+            <details>
+              <summary>Ver cola</summary>
+              <img loading="lazy" src="/images/swipe-gallery-ai/04-queue.png?v=1961afddd312" width="1080" height="2400" alt="Cola con una acción pendiente, una cruz para quitarla y los botones Cancelar todo y Confirmar cambios." />
+            </details>
+          </li>
+        </ol>
+        <p class="queue-note"><strong>¿Marcaste fotos para la papelera?</strong> Android te pedirá una confirmación adicional. Si cancelas ese diálogo, las fotos se conservan y las acciones quedan pendientes en la cola.</p>
+      </section>
+      <section class="gallery-text" id="soporte">
+        <h2>Soporte</h2>
+        <details>
+          <summary>¿Cómo cambio los gestos?</summary>
+          <p>Abre <strong>Configurar gestos</strong> desde el inicio o toca el ícono de la mano durante la revisión. Elige una acción para cada gesto. Los cambios se guardan al elegir.</p>
+          <p>Además de izquierda y derecha, los gestos iniciales son deslizar hacia arriba para marcar como favorito, hacia abajo para revisar después y dar un doble toque para ignorar. Mantén presionada la foto para abrir el menú de acciones.</p>
+          <img loading="lazy" src="/images/swipe-gallery-ai/06-gestures.png?v=c225fa4ba011" width="1080" height="2400" alt="Configurar gestos con los cinco gestos personalizables y la opción Restaurar valores por defecto." />
+        </details>
+        <details>
+          <summary>¿Puedo elegir fotos sin dar acceso a toda mi galería?</summary>
+          <p>Sí. En <strong>Fotos</strong>, toca <strong>Elegir imágenes</strong>. Si quieres explorar <strong>Álbumes</strong>, permite el acceso cuando Android lo solicite. Si lo rechazaste, toca <strong>Abrir ajustes de la app</strong> para revisar los permisos.</p>
+        </details>
+        <details>
+          <summary>¿Cómo funcionan las sugerencias de IA?</summary>
+          <p>La app analiza la imagen en tu teléfono y puede detectar capturas de pantalla, documentos o texto. Toca <strong>Aplicar</strong> si quieres usar una sugerencia. Para desactivarlas, ve a <strong>Ajustes → Inteligencia artificial → Sugerencias en revisión</strong>.</p>
+        </details>
+        <details>
+          <summary>¿Cómo vuelvo a practicar sin usar mis fotos?</summary>
+          <p>En <strong>Ajustes → Ayuda</strong>, toca <strong>Ver tutorial de nuevo</strong>. La tarjeta de práctica te permite probar los gestos sin modificar la galería.</p>
+        </details>
+        <p>Si el problema continúa, escríbeme a <a href="mailto:soporte@aikristian.com">soporte@aikristian.com</a>. Incluye tu versión de Android y los pasos para reproducirlo. Evita enviar fotos privadas.</p>
+      </section>
+    </main>
+    <footer class="gallery-footer"><a href="/apps/">Todas las apps</a><a href="/swipe-gallery-ai/privacidad/">Política de privacidad</a><a href="/#contact">Contacto</a></footer>
+  </body>
+</html>

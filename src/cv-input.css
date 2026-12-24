@@ -1,4 +1,5 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+@source '../script.js';
 
 @source '../cv-k9m2x7q4vf8n.html';
 

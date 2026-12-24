@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <g id="chapter-stars" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round">
+    <path fill="var(--accent)" d="M32 12Q35 40 55 44Q35 48 32 76Q29 48 9 44Q29 40 32 12Z" />
+    <path fill="#fff1db" d="M63 1Q65 16 76 18Q65 20 63 35Q61 20 50 18Q61 16 63 1Z" />
+  </g>
+</svg>

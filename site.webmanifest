@@ -1,27 +1,27 @@
 {
-  "name": "Cristian Gómez — Producto digital y web",
+  "name": "aiKristiaN — Cristian Gómez",
   "short_name": "Cristian Gómez",
-  "description": "Producto digital, web e inteligencia artificial para equipos y pymes.",
+  "description": "Mi historia, mis pasiones y las herramientas que voy creando.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b1326",
-  "theme_color": "#0b1326",
+  "background_color": "#cac5d9",
+  "theme_color": "#c2bbd3",
   "lang": "es-CL",
   "icons": [
     {
-      "src": "/apple-touch-icon.png",
+      "src": "/apple-touch-icon.png?v=77c0888e7925",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/favicon.png",
+      "src": "/favicon.png?v=0d5239833c1d",
       "sizes": "32x32",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/logo-aik.svg",
+      "src": "/logo-aik.svg?v=08a2541eb844",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

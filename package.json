@@ -6,12 +6,19 @@
   "scripts": {
     "build:brand": "node scripts/render-brand.mjs",
     "build:fonts": "node scripts/copy-fonts.mjs",
-    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./portfolio.css --minify && npx @tailwindcss/cli -i ./src/cv-input.css -o ./cv.css --minify",
-    "build": "npm run build:fonts && npm run build:css",
+    "build:css": "tailwindcss -i ./src/input.css -o ./portfolio.css --minify && tailwindcss -i ./src/cv-input.css -o ./cv.css --minify",
+    "build": "npm run build:icons && npm run build:fonts && npm run build:css && npm run build:pages && npm run export:site",
     "lint:css": "stylelint \"src/**/*.css\" \"style.css\"",
-    "lint:html": "npx --yes htmlhint \"**/*.html\" --config .htmlhintrc",
+    "lint:html": "htmlhint \"*.html\" \"apps/**/*.html\" \"swipe-gallery-ai/**/*.html\" \"trayectoria/**/*.html\" \"docs/**/*.html\" --config .htmlhintrc",
     "lint": "npm run lint:html && npm run lint:css",
-    "test": "npm run lint && npm run build"
+    "test": "npm run build && npm run lint && npm run test:build",
+    "preview": "sirv dist --dev --host 127.0.0.1",
+    "test:e2e": "playwright test",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:build": "node --test tests/build.test.mjs",
+    "build:icons": "node scripts/render-brand.mjs --icons-only",
+    "export:site": "node scripts/export-site.mjs",
+    "check": "npm test && npm run test:e2e"
   },
   "repository": {
     "type": "git",
@@ -23,11 +30,14 @@
   },
   "homepage": "https://aikristian.com/",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/cli": "^4.3.5",
     "htmlhint": "^1.1.4",
     "sharp": "^0.35.6",
+    "sirv-cli": "^3.0.1",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "tailwindcss": "^4.3.0"
@@ -38,5 +48,8 @@
     "js-yaml": "4.3.2",
     "nanoid": "3.3.18",
     "postcss": "8.5.26"
+  },
+  "engines": {
+    "node": ">=20.19.0"
   }
 }

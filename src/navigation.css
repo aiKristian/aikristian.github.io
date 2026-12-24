@@ -1,0 +1,199 @@
+.story-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+}
+
+.story-brand span {
+  letter-spacing: -0.065em;
+  transform: skewX(-8deg);
+}
+
+.story-brand b {
+  color: var(--violet);
+  font-weight: inherit;
+}
+
+.story-brand:hover span {
+  color: var(--violet);
+}
+
+.story-brand:hover b {
+  color: var(--ink);
+}
+
+.story-brand--dark {
+  --ink: #f0edff;
+  --violet: #c3a1ff;
+
+  color: var(--ink);
+  font: 800 1.2rem/1.1 "Plus Jakarta Sans", sans-serif;
+  flex-shrink: 0;
+}
+
+.story-brand--dark img {
+  filter: drop-shadow(0 0 1px #e4d5ff);
+}
+
+.stitch-nav-link {
+  position: relative;
+  padding-bottom: 0.2rem;
+}
+
+.stitch-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(165 180 252), rgb(129 140 248));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stitch-nav-link.stitch-nav-link--active::after {
+  transform: scaleX(1);
+}
+
+#stitch-scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+#stitch-back-top {
+  transition:
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#stitch-back-top.is-visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+
+.footer-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+a.footer-icon-link:hover .footer-icon,
+a.footer-icon-link:focus-visible .footer-icon {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+#nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  background: rgb(15 23 42 / 60%);
+  color: #c7d2fe;
+}
+
+#nav-toggle:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+#nav-toggle .nav-toggle-icon--close {
+  display: none;
+}
+
+#nav-toggle[aria-expanded='true'] .nav-toggle-icon--open {
+  display: none;
+}
+
+#nav-toggle[aria-expanded='true'] .nav-toggle-icon--close {
+  display: block;
+}
+
+@media (width >= 768px) {
+  #nav-toggle {
+    display: none;
+  }
+}
+
+@media (width < 768px) {
+  .stitch-nav-section {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgb(255 255 255 / 8%);
+  }
+
+  .stitch-nav-section.is-open {
+    display: flex;
+  }
+
+  .stitch-nav-section a {
+    padding: 0.65rem 0.5rem;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-cta-mobile {
+    display: inline-flex !important;
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  .nav-cta-desktop {
+    display: none !important;
+  }
+}
+
+@media (width >= 768px) {
+  .nav-cta-mobile {
+    display: none !important;
+  }
+}
+
+/* Sin el controlador del menú, dejar los enlaces disponibles en el flujo de la página. */
+@media (width < 768px) {
+  html:not(.menu-ready) #nav-toggle {
+    display: none;
+  }
+
+  html:not(.menu-ready) .story-nav {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 1rem;
+  }
+
+  html:not(.menu-ready) .nav-enter {
+    position: static;
+  }
+
+  html:not(.menu-ready) #nav-menu {
+    display: flex;
+    position: static;
+    flex-flow: row wrap;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    padding: 0.5rem 0;
+    box-shadow: none;
+    background: transparent;
+  }
+}
