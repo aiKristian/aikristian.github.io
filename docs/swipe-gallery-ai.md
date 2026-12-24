@@ -19,7 +19,7 @@ La referencia para Android es la rama [main de Swipe Gallery AI](https://github.
 
 ## Mantener la guía web
 
-La guía refleja los [gestos iniciales](https://github.com/aiKristian/swipe-gallery-ai/blob/main/app/src/main/java/com/aikristian/swipegalleryai/data/local/GestureMappingStore.kt), el [límite de selección](https://github.com/aiKristian/swipe-gallery-ai/blob/main/app/src/main/java/com/aikristian/swipegalleryai/core/media/GalleryPickerConfig.kt) y los [textos en español](https://github.com/aiKristian/swipe-gallery-ai/blob/main/app/src/main/res/values/strings.xml) de la versión 0.9.0. Al cambiar la interfaz, actualizar las capturas 02, 03, 04 y 06 de [store/screenshots](https://github.com/aiKristian/swipe-gallery-ai/tree/main/store/screenshots) en `images/swipe-gallery-ai/`, revisar sus textos alternativos y ejecutar `npm run check`.
+La guía refleja los [gestos iniciales](https://github.com/aiKristian/swipe-gallery-ai/blob/main/app/src/main/java/com/aikristian/swipegalleryai/data/local/GestureMappingStore.kt), el [límite de selección](https://github.com/aiKristian/swipe-gallery-ai/blob/main/app/src/main/java/com/aikristian/swipegalleryai/core/media/GalleryPickerConfig.kt) y los [textos en español](https://github.com/aiKristian/swipe-gallery-ai/blob/main/app/src/main/res/values/strings.xml) de la versión 0.9.0. Al cambiar la interfaz, actualizar las capturas 01 a 06 (1080 × 1920 px) de [store/screenshots](https://github.com/aiKristian/swipe-gallery-ai/tree/main/store/screenshots) en `images/swipe-gallery-ai/`, revisar sus textos alternativos y ejecutar `npm run check`.
 
 ## Referencias
 

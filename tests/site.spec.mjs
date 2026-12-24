@@ -129,13 +129,14 @@ test('La guía permite consultar las capturas y llegar al soporte', async ({ pag
   await page.goto('/swipe-gallery-ai/');
   await page.getByRole('link', { name: 'Ver guía de uso' }).click();
   await expect(page).toHaveURL(/#ayuda$/);
-  for (const label of ['Ver selección', 'Ver revisión', 'Ver cola', '¿Cómo cambio los gestos?']) {
+  for (const label of ['Ver pantalla de inicio', 'Ver selección', 'Ver revisión', 'Ver cola', '¿Cómo cambio los gestos?', '¿Cómo funcionan las sugerencias de IA?']) {
     const summary = page.getByText(label, { exact: true });
     await summary.click();
     const image = summary.locator('..').getByRole('img');
     await expect(image).toBeVisible();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
+    expect(await image.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([1080, 1920]);
     await expect(image).toBeInViewport();
     await summary.click();
   }
