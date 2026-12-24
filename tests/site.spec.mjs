@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/', '/apps/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/trayectoria/'];
+const pages = ['/', '/apps/', '/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/trayectoria/'];
 
 test('El énfasis de la portada comparte la segunda línea con «nuevo por»', async ({ page }) => {
   await page.goto('/');
@@ -159,4 +159,13 @@ test('El catálogo, la app y su política mantienen la navegación de la portada
     await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Mi historia' }).click();
     await expect(page).toHaveURL('/#historia');
   }
+});
+
+test('El índice de privacidad enlaza la política de Swipe Gallery AI', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('footer a[href="/privacidad/"]').click();
+  await expect(page).toHaveURL('/privacidad/');
+  await page.getByRole('link', { name: 'Leer la política de Swipe Gallery AI' }).click();
+  await expect(page).toHaveURL('/swipe-gallery-ai/privacidad/');
+  await expect(page.locator('main')).toContainText('privacidad@aikristian.com');
 });

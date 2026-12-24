@@ -9,7 +9,7 @@
     "build:css": "tailwindcss -i ./src/input.css -o ./portfolio.css --minify && tailwindcss -i ./src/cv-input.css -o ./cv.css --minify",
     "build": "npm run build:icons && npm run build:fonts && npm run build:css && npm run build:pages && npm run export:site",
     "lint:css": "stylelint \"src/**/*.css\" \"style.css\"",
-    "lint:html": "htmlhint \"*.html\" \"apps/**/*.html\" \"swipe-gallery-ai/**/*.html\" \"trayectoria/**/*.html\" \"docs/**/*.html\" --config .htmlhintrc",
+    "lint:html": "htmlhint \"*.html\" \"apps/**/*.html\" \"privacidad/**/*.html\" \"swipe-gallery-ai/**/*.html\" \"trayectoria/**/*.html\" \"docs/**/*.html\" --config .htmlhintrc",
     "lint": "npm run lint:html && npm run lint:css",
     "test": "npm run build && npm run lint && npm run test:build",
     "preview": "sirv dist --dev --host 127.0.0.1",
