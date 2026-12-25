@@ -25,7 +25,7 @@ La vista previa sirve únicamente `dist/` en la dirección local que muestra la 
 | Enlaces y encabezados de las cinco páginas | `src/headers.mjs` |
 | Yelmo del guardián | `logo-aik.svg` |
 | Estilos de portada, navegación y movimiento | `src/historia.css`, `src/navigation.css`, `src/motion.css` |
-| Catálogo y fichas | `apps/index.html`, `swipe-gallery-ai/`, `src/apps.css` |
+| Catálogo y fichas | `apps/index.html`, `swipe-gallery-ai/`, `kimg/`, `src/apps.css` |
 | Trayectoria profesional | `trayectoria/index.html` y `src/trayectoria.css` |
 | Tema, entradas y rutas de Tailwind | `src/input.css` y `src/cv-input.css` |
 | CV y certificados | HTML del CV, `style.css`, `script.js` y `certificaciones/` |

@@ -19,6 +19,7 @@
 @source '../trayectoria/index.html';
 @source '../apps/**/*.html';
 @source '../swipe-gallery-ai/**/*.html';
+@source '../kimg/**/*.html';
 @source '../404.html';
 @custom-variant dark (&:is(.dark *));
 

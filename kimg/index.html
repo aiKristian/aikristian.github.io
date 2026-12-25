@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#c2bbd3" />
+    <title>Kimg para WordPress | aiKristiaN</title>
+    <meta name="description" content="Comprime JPEG y PNG en WordPress, genera WebP y AVIF, y conserva un respaldo antes de cada optimización." />
+    <link rel="canonical" href="https://aikristian.com/kimg/" />
+    <link rel="icon" href="/logo-aik.svg?v=08a2541eb844" type="image/svg+xml" />
+    <link rel="preload" href="/files/anton-latin-400-normal.woff2?v=d0fa07ff63dd" as="font" type="font/woff2" crossorigin="" />
+    <link rel="stylesheet" href="/portfolio.css?v=d46588e74e9b" />
+    <script src="/portfolio.js?v=bd30614b264f" defer></script>
+  </head>
+  <body class="story gallery-page">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <!-- header:src/headers.mjs -->
+    <header class="story-nav">
+      <a href="/" class="story-brand" aria-label="aiKristiaN · Volver al inicio">
+        <img src="/logo-aik.svg?v=08a2541eb844" width="48" height="48" alt="" />
+        <span><b>ai</b>KristiaN</span>
+      </a>
+      <button id="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <svg class="nav-toggle-icon--open" width="24" height="24" aria-hidden="true"><path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="2" /></svg>
+        <svg class="nav-toggle-icon--close" width="24" height="24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4" stroke="currentColor" stroke-width="2" /></svg>
+      </button>
+      <nav id="nav-menu" aria-label="Principal">
+        <a href="/#historia">Mi historia</a>
+        <a href="/#pasiones">Pasiones</a>
+        <a href="/apps/" aria-current="location">Creaciones</a>
+        <a href="/#contact" class="story-link">Contacto
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" /></svg>
+        </a>
+      </nav>
+    </header>
+    <!-- /header -->
+    <main id="contenido">
+      <section class="app-cover" aria-labelledby="titulo">
+        <div class="story-intro">
+          <p class="story-label">Kimg · WordPress</p>
+          <h1 id="titulo"><span>Fotos más livianas</span><br /><span><em>con respaldo.</em></span></h1>
+          <p>Kimg comprime JPEG y PNG, genera WebP y AVIF, y guarda el original antes de tocar cada archivo.</p>
+          <div class="story-actions">
+            <a class="story-link story-link--primary" href="#ayuda">Ver guía de uso
+              <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" /></svg>
+            </a>
+            <a class="story-link" href="https://github.com/aiKristian/Kimg">Código en GitHub</a>
+          </div>
+        </div>
+        <div class="photo-stack" aria-hidden="true">
+          <img src="/images/historia/atari.webp?v=91e47f7df317" alt="" width="960" height="640" />
+          <img src="/images/historia/cancha.webp?v=6483700e6a71" alt="" width="960" height="640" />
+          <div class="story-frame">
+            <img src="/images/kimg/cover.webp?v=be02397dd55a" alt="" width="820" height="1025" fetchpriority="high" />
+            <svg viewBox="0 0 80 80" aria-hidden="true"><use href="/images/historia/destellos.svg?v=831144391661#chapter-stars" /></svg>
+          </div>
+        </div>
+      </section>
+      <section class="app-guide" id="ayuda">
+        <p class="story-label">Guía de uso</p>
+        <h2>Tu primera optimización</h2>
+        <p>Instala el plugin, revisa la calidad y comprime. <strong>Kimg crea un respaldo antes de modificar cada imagen.</strong></p>
+        <ol>
+          <li>
+            <h3>Activa Kimg</h3>
+            <p>Copia la carpeta <strong>kimg</strong> a <strong>wp-content/plugins</strong> y actívalo. Completa el asistente o entra a <strong>Kimg → Configuración</strong>.</p>
+            <details>
+              <summary>Ver dashboard</summary>
+              <img loading="lazy" src="/images/kimg/01-dashboard.png?v=59fcb905a4c7" width="1280" height="800" alt="Escritorio de Kimg con el menú lateral y las tarjetas de espacio ahorrado e imágenes procesadas." />
+            </details>
+          </li>
+          <li>
+            <h3>Elige calidad y formatos</h3>
+            <p>En <strong>Configuración → Calidad</strong> ajusta JPEG, PNG, WebP y AVIF. El sitio sirve las variantes con <strong>picture</strong>: AVIF, luego WebP, luego el original.</p>
+            <details>
+              <summary>Ver calidad</summary>
+              <img loading="lazy" src="/images/kimg/02-quality.png?v=e4dd671eebbb" width="1280" height="800" alt="Pantalla de calidad y formatos de Kimg con los controles de compresión." />
+            </details>
+          </li>
+          <li>
+            <h3>Comprime la biblioteca</h3>
+            <p>Usa <strong>Kimg → Compresión masiva</strong> para encolar pendientes. Puedes restaurar desde el respaldo o limpiar copias cuando ya no las necesites.</p>
+            <details>
+              <summary>Ver cola</summary>
+              <img loading="lazy" src="/images/kimg/03-bulk.png?v=dd7008b8e437" width="1280" height="800" alt="Pantalla de compresión masiva de Kimg con el progreso de la cola." />
+            </details>
+          </li>
+        </ol>
+      </section>
+      <section class="gallery-text" id="soporte">
+        <h2>Soporte</h2>
+        <details>
+          <summary>¿Kimg borra el original?</summary>
+          <p>No. Antes de comprimir guarda una copia. Puedes restaurar o eliminar respaldos desde <strong>Herramientas</strong>. Si borras un adjunto, el respaldo puede quedar huérfano y se limpia con confirmación.</p>
+        </details>
+        <details>
+          <summary>¿Necesito Imagick?</summary>
+          <p>GD basta para JPEG, PNG y WebP. Imagick se recomienda para AVIF y para quitar EXIF. Si Imagick no puede leer un archivo, Kimg usa GD.</p>
+        </details>
+        <details>
+          <summary>¿Funciona en multisite?</summary>
+          <p>Sí. Cada sitio guarda su propia configuración, cola y respaldos.</p>
+        </details>
+        <p>Si el problema continúa, escríbeme a <a href="mailto:soporte@aikristian.com">soporte@aikristian.com</a>. Incluye la versión de WordPress, PHP y Kimg. Evita enviar copias de tu biblioteca.</p>
+      </section>
+    </main>
+    <footer class="gallery-footer"><a href="/apps/">Todas las apps</a><a href="/kimg/privacidad/">Política de privacidad</a><a href="/#contact">Contacto</a></footer>
+  </body>
+</html>

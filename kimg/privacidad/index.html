@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#c2bbd3" />
+    <title>Privacidad de Kimg | aiKristiaN</title>
+    <meta name="description" content="Kimg no envía telemetría. Los respaldos y registros quedan en tu WordPress." />
+    <link rel="canonical" href="https://aikristian.com/kimg/privacidad/" />
+    <link rel="icon" href="/logo-aik.svg?v=08a2541eb844" type="image/svg+xml" />
+    <link rel="preload" href="/files/anton-latin-400-normal.woff2?v=d0fa07ff63dd" as="font" type="font/woff2" crossorigin="" />
+    <link rel="stylesheet" href="/portfolio.css?v=d46588e74e9b" />
+    <script src="/portfolio.js?v=bd30614b264f" defer></script>
+  </head>
+  <body class="story gallery-page">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <!-- header:src/headers.mjs -->
+    <header class="story-nav">
+      <a href="/" class="story-brand" aria-label="aiKristiaN · Volver al inicio">
+        <img src="/logo-aik.svg?v=08a2541eb844" width="48" height="48" alt="" />
+        <span><b>ai</b>KristiaN</span>
+      </a>
+      <button id="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <svg class="nav-toggle-icon--open" width="24" height="24" aria-hidden="true"><path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="2" /></svg>
+        <svg class="nav-toggle-icon--close" width="24" height="24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4" stroke="currentColor" stroke-width="2" /></svg>
+      </button>
+      <nav id="nav-menu" aria-label="Principal">
+        <a href="/#historia">Mi historia</a>
+        <a href="/#pasiones">Pasiones</a>
+        <a href="/apps/" aria-current="location">Creaciones</a>
+        <a href="/#contact" class="story-link">Contacto
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" /></svg>
+        </a>
+      </nav>
+    </header>
+    <!-- /header -->
+    <main id="contenido">
+      <article class="gallery-text">
+        <p class="story-label">Kimg · WordPress</p>
+        <h1>Privacidad de Kimg</h1>
+        <p>Kimg es un plugin que se instala en tu WordPress. No incluye telemetría ni envía tus imágenes a un servicio mío.</p>
+        <h2>Qué datos usa</h2>
+        <p>Trabaja con los adjuntos de tu biblioteca, metadatos de WordPress y las opciones del plugin. Los respaldos se guardan en tu servidor, por defecto en <strong>uploads/kimg-backups</strong>.</p>
+        <h2>Servicios opcionales</h2>
+        <p>Si activas TinyPNG, webhooks o purga de CDN, esas solicitudes salen desde tu sitio hacia el proveedor que configures. Las claves quedan en las opciones de WordPress.</p>
+        <h2>Cómo borrar datos</h2>
+        <p>Puedes eliminar respaldos desde Herramientas. Al desinstalar, solo se borran datos si marcaste esa opción. En multisite cada sitio conserva sus propias tablas y archivos.</p>
+        <p>Consultas: <a href="mailto:privacidad@aikristian.com">privacidad@aikristian.com</a>.</p>
+      </article>
+    </main>
+    <footer class="gallery-footer"><a href="/kimg/">Volver a Kimg</a><a href="/apps/">Todas las apps</a><a href="/#contact">Contacto</a></footer>
+  </body>
+</html>

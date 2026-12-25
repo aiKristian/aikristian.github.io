@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/', '/apps/', '/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/trayectoria/'];
+const pages = ['/', '/apps/', '/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/', '/trayectoria/'];
 
 test('El énfasis de la portada comparte la segunda línea con «nuevo por»', async ({ page }) => {
   await page.goto('/');
@@ -148,11 +148,11 @@ test('El catálogo, la app y su política mantienen la navegación de la portada
   await page.goto('/');
   const colors = () => page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
   const paper = await colors();
-  for (const path of ['/apps/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/']) {
+  for (const path of ['/apps/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/']) {
     await page.goto(path);
     expect(await colors()).toBe(paper);
     await page.evaluate(() => document.fonts.ready);
-    if (path !== '/swipe-gallery-ai/privacidad/') {
+    if (path !== '/swipe-gallery-ai/privacidad/' && path !== '/kimg/privacidad/') {
       expect(await page.evaluate(() => [...document.fonts].some(font =>
         font.family === 'Knewave' && font.status === 'loaded'))).toBe(true);
     }
