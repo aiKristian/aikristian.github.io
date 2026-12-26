@@ -70,6 +70,6 @@ export const headers = {
   'privacidad/index.html': storyHeader(),
   'swipe-gallery-ai/index.html': storyHeader(),
   'swipe-gallery-ai/privacidad/index.html': storyHeader(),
-  'kimg/index.html': storyHeader(),
-  'kimg/privacidad/index.html': storyHeader(),
+  'keliviano/index.html': storyHeader(),
+  'keliviano/privacidad/index.html': storyHeader(),
 };

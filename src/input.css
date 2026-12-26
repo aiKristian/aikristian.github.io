@@ -21,7 +21,7 @@
 @source '../apps/**/*.html';
 @source '../gatuno-station/**/*.html';
 @source '../swipe-gallery-ai/**/*.html';
-@source '../kimg/**/*.html';
+@source '../keliviano/**/*.html';
 @source '../404.html';
 @custom-variant dark (&:is(.dark *));
 

@@ -6,7 +6,7 @@ import { headers } from '../src/headers.mjs';
 const output = 'dist';
 const files = [
   ...Object.keys(headers),
-  '404.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest',
+  'kimg/index.html', 'kimg/privacidad/index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest',
   'portfolio.css', 'portfolio.js', 'gatuno-station/estacion.js', 'logo-aik.svg', 'apple-touch-icon.png', 'favicon.png',
   'og-image.png',
   'cv-k9m2x7q4vf8n.html', 'cv.css', 'style.css', 'script.js',

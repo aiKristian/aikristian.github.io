@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/', '/apps/', '/gatuno-station/', '/gatuno-station/privacidad/', '/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/', '/trayectoria/'];
+const pages = ['/', '/apps/', '/gatuno-station/', '/gatuno-station/privacidad/', '/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/keliviano/', '/keliviano/privacidad/', '/trayectoria/'];
 
 test('El énfasis de la portada comparte la segunda línea con «nuevo por»', async ({ page }) => {
   await page.goto('/');
@@ -148,7 +148,7 @@ test('El catálogo, la app y su política mantienen la navegación de la portada
   await page.goto('/');
   const colors = () => page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
   const paper = await colors();
-  for (const path of ['/apps/', '/gatuno-station/', '/gatuno-station/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/']) {
+  for (const path of ['/apps/', '/gatuno-station/', '/gatuno-station/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/keliviano/', '/keliviano/privacidad/']) {
     await page.goto(path);
     expect(await colors()).toBe(paper);
     await page.evaluate(() => document.fonts.ready);
@@ -191,9 +191,9 @@ test('El catálogo muestra los tres proyectos y permite explorar el juego sin de
   await expect(page.locator('#tripulacion h2')).toBeInViewport();
 });
 
-test('Kimg abre la captura original desde su guía', async ({ page }) => {
-  await page.goto('/kimg/');
-  await page.getByText('Ver dashboard', { exact: true }).click();
+test('Keliviano abre la captura original desde su guía', async ({ page }) => {
+  await page.goto('/keliviano/');
+  await page.getByText('Ver panel', { exact: true }).click();
   const link = page.getByRole('link', { name: /Ampliar captura/ });
   const src = await link.locator('img').getAttribute('src');
   await expect(link).toHaveAttribute('href', src);
@@ -242,4 +242,13 @@ test('La política de Gatuno Station es pública y legible sin JavaScript', asyn
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
   await page.close();
+});
+
+test('Las rutas de Kimg conservan la guía y la privacidad de Keliviano', async ({ page }) => {
+  await page.goto('/kimg/#ayuda');
+  await expect(page).toHaveURL('/keliviano/#ayuda');
+  await expect(page.getByRole('link', { name: /Descargar ZIP/ })).toHaveAttribute('href', /keliviano-images-.*\.zip$/);
+  await page.goto('/kimg/privacidad/');
+  await expect(page).toHaveURL('/keliviano/privacidad/');
+  await expect(page.locator('h1')).toHaveText('Privacidad de Keliviano');
 });
