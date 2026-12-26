@@ -3,20 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#c2bbd3" />
+    <meta name="theme-color" content="#0b1023" />
     <title>Gatuno Station para Android | aiKristiaN</title>
     <meta name="description" content="Un juego de puzles en desarrollo. Conoce a DJ Gaturno y a los cuatro gatos de su estación espacial." />
     <meta property="og:title" content="Gatuno Station | aiKristiaN" />
     <meta property="og:description" content="Puzles de bolsillo desde la cabina espacial de DJ Gaturno. En desarrollo para Android." />
-    <meta property="og:image" content="https://aikristian.com/images/gatuno-station/cabina-e.webp" />
+    <meta property="og:image" content="https://aikristian.com/images/gatuno-station/radio.webp" />
     <meta property="og:url" content="https://aikristian.com/gatuno-station/" />
     <link rel="canonical" href="https://aikristian.com/gatuno-station/" />
     <link rel="icon" href="/logo-aik.svg?v=08a2541eb844" type="image/svg+xml" />
     <link rel="preload" href="/files/anton-latin-400-normal.woff2?v=d0fa07ff63dd" as="font" type="font/woff2" crossorigin="" />
-    <link rel="stylesheet" href="/portfolio.css?v=6753d79f7c71" />
+    <link rel="stylesheet" href="/portfolio.css?v=b89af55e3715" />
     <script src="/portfolio.js?v=bd30614b264f" defer></script>
+    <script src="/gatuno-station/estacion.js?v=eae37190b0bf" defer></script>
   </head>
-  <body class="story gallery-page">
+  <body class="story gallery-page station">
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
     <!-- header:src/headers.mjs -->
     <header class="story-nav">
@@ -39,24 +40,82 @@
     </header>
     <!-- /header -->
     <main id="contenido">
-      <section class="app-cover game-cover" aria-labelledby="titulo">
-        <div class="story-intro">
-          <p class="story-label">Android · En desarrollo</p>
-          <h1 id="titulo"><span>Gatuno <em>Station</em></span></h1>
-          <p>DJ Gaturno necesita tu ayuda para transmitir desde el espacio. En Signal Beats, el primer puzle del juego, gira las piezas hasta conectar la señal con la antena.</p>
-          <div class="story-actions">
-            <a class="story-link story-link--primary" href="#tripulacion">Conoce a los gatos</a>
-            <a class="story-link" href="/apps/">Mis creaciones</a>
+      <section class="gs-cover" aria-labelledby="titulo" data-carousel>
+        <div class="gs-scenes">
+          <picture data-slide>
+            <source media="(max-width: 767px)" srcset="/images/gatuno-station/radio-movil.webp?v=52d254becbaf" />
+            <img src="/images/gatuno-station/radio.webp?v=e0f8ffbedfe6" width="1536" height="1024" fetchpriority="high" alt="DJ Lexa y DJ Gaturno frente a la consola de Radio de Medianoche." />
+          </picture>
+          <img data-slide hidden src="/images/gatuno-station/ventana-e.webp?v=ec33201fcdb4" width="720" height="900" alt="Gaturno contempla un planeta con anillos desde la cabina." />
+          <img data-slide hidden src="/images/gatuno-station/cabina-e.webp?v=9728f70a3220" width="720" height="900" alt="DJ Gaturno con sus audífonos frente a la tornamesa." />
+        </div>
+        <div class="gs-intro">
+          <p class="gs-label">
+            <svg width="62" height="32" viewBox="0 0 62 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 14v4m6-10v16m6-21v26m6-19v12m6-15v18m6-23v28m6-22v16m6-12v8m6-14v20m6-17v14m5-9v4" />
+            </svg>
+            Android · En desarrollo
+          </p>
+          <h1 id="titulo">Gatuno <span>Station</span></h1>
+          <p>Conecta señales, encadena aciertos y pon orden en la cabina de DJ Gaturno. Tres puzles para jugar a tu ritmo.</p>
+          <div class="gs-actions">
+            <a href="#juegos">Explorar los juegos <span aria-hidden="true">↓</span></a>
+            <a href="#tripulacion">Conoce a los gatos</a>
           </div>
         </div>
-        <div class="story-frame">
-          <img src="/images/gatuno-station/cabina-e.webp?v=9728f70a3220" width="720" height="900" alt="DJ Gaturno con audífonos frente a su tornamesa, con un planeta al fondo." fetchpriority="high" />
-          <svg viewBox="0 0 80 80" aria-hidden="true"><use href="/images/historia/destellos.svg?v=831144391661#chapter-stars" /></svg>
+        <div class="gs-track">
+          <div aria-live="polite" aria-atomic="true">
+            <p data-caption><b>DJ Lexa y DJ Gaturno</b>Radio de Medianoche</p>
+            <p data-caption hidden><b>La estación</b>Vista desde la cabina</p>
+            <p data-caption hidden><b>DJ Gaturno</b>Tu guía en órbita</p>
+          </div>
+          <div class="gs-controls" hidden>
+            <button type="button" data-step="-1" aria-label="Escena anterior">←</button>
+            <button type="button" data-step="1" aria-label="Escena siguiente">→</button>
+          </div>
+        </div>
+      </section>
+      <section class="gs-games" id="juegos" aria-labelledby="modos" data-carousel>
+        <div class="gs-heading">
+          <p class="story-label">Cómo se juega</p>
+          <h2 id="modos">Elige tu <em>reto</em></h2>
+        </div>
+        <div class="gs-devices">
+          <svg viewBox="0 0 90 70" aria-hidden="true" class="gs-planet">
+            <g transform="rotate(-25 45 35)" stroke="currentColor" stroke-width="3.6">
+              <circle cx="45" cy="35" r="25" fill="#89f3d3" />
+              <path d="M21 28C-32 39 65 55 86 37Q90 31 69 28" fill="none" />
+            </g>
+          </svg>
+          <img data-slide loading="lazy" src="/images/gatuno-station/signal-beats.webp?v=7852d20fea04" width="250" height="556" alt="Signal Beats. Circuito de constelaciones con piezas giratorias." />
+          <img data-slide loading="lazy" src="/images/gatuno-station/sort-streak.webp?v=8c7c6df52d9a" width="250" height="556" alt="Sort Streak. Una estrella en el visor y dos figuras para elegir." />
+          <img data-slide loading="lazy" src="/images/gatuno-station/tidy-room.webp?v=fbc126202512" width="250" height="556" alt="Tidy Room. Tres objetos y sus nombres en un estante." />
+        </div>
+        <div class="gs-picker">
+          <div aria-live="polite" aria-atomic="true">
+            <div data-caption>
+              <h3>Signal Beats</h3>
+              <p>Gira las piezas hasta conectar la señal con la antena. Cada giro cuenta para mejorar tu marca.</p>
+            </div>
+            <div data-caption>
+              <h3>Sort Streak</h3>
+              <p>Mira la figura del visor y toca la que coincide. ¿Cuántos aciertos seguidos puedes conseguir?</p>
+            </div>
+            <div data-caption>
+              <h3>Tidy Room</h3>
+              <p>Intercambia dos objetos para que cada uno quede sobre su nombre. En los últimos niveles solo se mueven entre vecinos.</p>
+            </div>
+          </div>
+          <div class="gs-controls" hidden>
+            <button type="button" data-step="-1" aria-label="Juego anterior">←</button>
+            <span data-count aria-hidden="true"></span>
+            <button type="button" data-step="1" aria-label="Juego siguiente">→</button>
+          </div>
         </div>
       </section>
       <section class="game-crew" id="tripulacion" aria-labelledby="gatos">
         <p class="story-label">La tripulación</p>
-        <h2 id="gatos">¿Con quién jugarías?</h2>
+        <h2 id="gatos">¿Con quién <em>jugarías?</em><span class="gs-callout" aria-hidden="true">¡REMIAU!</span></h2>
         <ul>
           <li>
             <img loading="lazy" src="/images/gatuno-station/a.webp?v=c8e85e2b85ee" alt="" width="320" height="320" />
@@ -79,6 +138,22 @@
             <p>Entre misiones siempre cabe una siesta.</p>
           </li>
         </ul>
+      </section>
+      <section class="gs-help gallery-text" id="preguntas" aria-labelledby="dudas">
+        <h2 id="dudas">Preguntas frecuentes</h2>
+        <details>
+          <summary>¿Ya puedo descargar Gatuno Station?</summary>
+          <p>El juego sigue en desarrollo para Android. Cuando esté disponible, encontrarás aquí el enlace a Google Play.</p>
+        </details>
+        <details>
+          <summary>¿Qué cambia si elijo otro gato?</summary>
+          <p>Tu gato te acompaña en la cabina. Las reglas de los tres juegos son las mismas para todos los gatos.</p>
+        </details>
+        <details>
+          <summary>¿Cómo consigo estrellas?</summary>
+          <p>La primera victoria del día en cada juego te da una estrella. Úsalas para desbloquear objetos para la ventana de tu cabina.</p>
+        </details>
+        <p>¿Tienes otra pregunta? <a href="mailto:soporte@aikristian.com?subject=Gatuno%20Station">Escríbeme a soporte@aikristian.com</a>.</p>
       </section>
     </main>
     <footer class="gallery-footer"><a href="/apps/">Todas las creaciones</a><a href="/#contact">Contacto</a></footer>

@@ -200,3 +200,28 @@ test('Kimg abre la captura original desde su guía', async ({ page }) => {
   await link.click();
   await expect(page).toHaveURL(src);
 });
+
+test('Gatuno Station permite recorrer las escenas y los tres puzles', async ({ page }) => {
+  await page.goto('/gatuno-station/');
+  await page.getByRole('button', { name: 'Escena anterior' }).click();
+  await expect(page.getByText('Tu guía en órbita')).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByText('Radio de Medianoche')).toBeVisible();
+  await page.getByRole('link', { name: 'Explorar los juegos' }).click();
+  const next = page.getByRole('button', { name: 'Juego siguiente' });
+  for (const game of ['Sort Streak', 'Tidy Room', 'Signal Beats']) {
+    await next.click();
+    await expect(page.getByRole('heading', { name: game })).toBeVisible();
+    await expect(page.locator('[data-position="center"]')).toHaveAttribute('alt', new RegExp(game));
+  }
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByRole('heading', { name: 'Tidy Room' })).toBeVisible();
+});
+
+test('Sin JavaScript las instrucciones de los tres juegos siguen disponibles', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto('/gatuno-station/');
+  await expect(page.locator('#juegos h3:visible')).toHaveCount(3);
+  await expect(page.locator('.gs-controls:visible')).toHaveCount(0);
+  await page.close();
+});

@@ -12,7 +12,7 @@ test('La versión del logo cambia solo al modificar el SVG y coincide en todas l
   const read = file => readFileSync(join(root, file), 'utf8');
   const pages = ['index.html', 'apps/index.html', 'gatuno-station/index.html', 'privacidad/index.html', 'trayectoria/index.html', 'swipe-gallery-ai/index.html', 'swipe-gallery-ai/privacidad/index.html', 'kimg/index.html', 'kimg/privacidad/index.html'];
   const logoVersion = file => read(file).match(/src="(\/logo-aik\.svg\?v=[a-f0-9]+)"/)?.[1];
-  for (const file of [...pages, 'scripts', 'src', 'files', 'images', 'kimg', 'logo-aik.svg', 'portfolio.js', 'portfolio.css', 'site.webmanifest', 'apple-touch-icon.png', 'favicon.png', '404.html']) {
+  for (const file of [...pages, 'scripts', 'src', 'files', 'images', 'kimg', 'gatuno-station', 'logo-aik.svg', 'portfolio.js', 'portfolio.css', 'site.webmanifest', 'apple-touch-icon.png', 'favicon.png', '404.html']) {
     cpSync(file, join(root, file), { recursive: true });
   }
   run();

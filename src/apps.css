@@ -31,7 +31,7 @@
   font-size: clamp(1rem, 1.25vw, 1.35rem);
 }
 
-.app-catalog, .game-crew ul {
+.app-catalog {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(2rem, 4vw, 5rem);
@@ -105,41 +105,6 @@
   font-weight: 600;
 }
 
-.game-cover .story-frame {
-  width: min(80%, 30rem);
-}
-
-.game-cover .story-intro h1 {
-  font-size: min(5.7vw, 5.9rem);
-}
-
-.game-crew {
-  padding-block: 3rem;
-  border-top: 1px solid var(--line);
-}
-
-.game-crew ul {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem;
-  margin-top: 2.5rem;
-}
-
-.game-crew img {
-  width: 100%;
-  border: 3px solid var(--ink);
-  border-radius: 1rem;
-  box-shadow: 5px 5px var(--ink);
-}
-
-.game-crew h3 {
-  font: 800 clamp(1.1rem, 2vw, 1.6rem)/1.25 "Plus Jakarta Sans", sans-serif;
-  margin: 1.25rem 0 0.5rem;
-}
-
-.game-crew p:not(.story-label) {
-  color: var(--copy);
-}
-
 @media (width < 1024px) {
   .app-catalog {
     grid-template-columns: 1fr;
@@ -162,11 +127,6 @@
 
   .app-feature img {
     aspect-ratio: 1.25;
-  }
-
-  .game-crew ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 5vw;
   }
 }
 
@@ -419,18 +379,9 @@
     padding-block: 2rem;
   }
 
-  .gallery-page .catalog-intro h1, .game-cover .story-intro h1 {
+  .gallery-page .catalog-intro h1 {
     font-size: min(11vw, 4.6rem);
     margin-bottom: 0.65em;
-  }
-
-  .game-crew p:not(.story-label) {
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-
-  .game-cover .story-frame {
-    width: min(86%, 22rem);
   }
 
   .app-catalog {
