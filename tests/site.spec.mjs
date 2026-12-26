@@ -247,7 +247,9 @@ test('La política de Gatuno Station es pública y legible sin JavaScript', asyn
 test('Las rutas de Kimg conservan la guía y la privacidad de Keliviano', async ({ page }) => {
   await page.goto('/kimg/#ayuda');
   await expect(page).toHaveURL('/keliviano/#ayuda');
-  await expect(page.getByRole('link', { name: /Descargar ZIP/ })).toHaveAttribute('href', /keliviano-images-.*\.zip$/);
+  await expect(page.getByRole('link', { name: 'Ver guía de uso' })).toHaveAttribute('href', '#ayuda');
+  await expect(page.locator('a[href*=".zip"], a[href*="/releases/download/"]')).toHaveCount(0);
+  await expect(page.locator('#ayuda')).toContainText('WordPress.org');
   await page.goto('/kimg/privacidad/');
   await expect(page).toHaveURL('/keliviano/privacidad/');
   await expect(page.locator('h1')).toHaveText('Privacidad de Keliviano');
