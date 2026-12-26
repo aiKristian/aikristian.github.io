@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/', '/apps/', '/gatuno-station/', '/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/', '/trayectoria/'];
+const pages = ['/', '/apps/', '/gatuno-station/', '/gatuno-station/privacidad/', '/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/', '/trayectoria/'];
 
 test('El énfasis de la portada comparte la segunda línea con «nuevo por»', async ({ page }) => {
   await page.goto('/');
@@ -148,11 +148,11 @@ test('El catálogo, la app y su política mantienen la navegación de la portada
   await page.goto('/');
   const colors = () => page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
   const paper = await colors();
-  for (const path of ['/apps/', '/gatuno-station/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/']) {
+  for (const path of ['/apps/', '/gatuno-station/', '/gatuno-station/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/']) {
     await page.goto(path);
     expect(await colors()).toBe(paper);
     await page.evaluate(() => document.fonts.ready);
-    if (path !== '/swipe-gallery-ai/privacidad/' && path !== '/kimg/privacidad/') {
+    if (!path.endsWith('/privacidad/')) {
       expect(await page.evaluate(() => [...document.fonts].some(font =>
         font.family === 'Knewave' && font.status === 'loaded'))).toBe(true);
     }
@@ -223,5 +223,23 @@ test('Sin JavaScript las instrucciones de los tres juegos siguen disponibles', a
   await page.goto('/gatuno-station/');
   await expect(page.locator('#juegos h3:visible')).toHaveCount(3);
   await expect(page.locator('.gs-controls:visible')).toHaveCount(0);
+  await page.close();
+});
+
+test('La política de Gatuno Station es pública y legible sin JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
+  const path = '/gatuno-station/privacidad/';
+  for (const from of ['/gatuno-station/', '/privacidad/']) {
+    await page.goto(from);
+    await page.locator(`a[href="${path}"]`).click();
+    await expect(page).toHaveURL(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://aikristian.com' + path);
+    await expect(page.locator('article')).toContainText('Gatuno Station');
+    await expect(page.locator('#borrar')).toBeVisible();
+    for (const alias of ['privacidad', 'soporte']) {
+      await expect(page.locator(`article a[href="mailto:${alias}@aikristian.com"]`).first()).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
   await page.close();
 });

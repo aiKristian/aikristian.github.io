@@ -66,6 +66,7 @@ export const headers = {
   'trayectoria/index.html': careerHeader,
   'apps/index.html': storyHeader(),
   'gatuno-station/index.html': storyHeader(),
+  'gatuno-station/privacidad/index.html': storyHeader(),
   'privacidad/index.html': storyHeader(),
   'swipe-gallery-ai/index.html': storyHeader(),
   'swipe-gallery-ai/privacidad/index.html': storyHeader(),

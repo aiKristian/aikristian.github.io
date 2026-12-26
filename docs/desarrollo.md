@@ -45,10 +45,25 @@ El proceso genera los íconos, copia las fuentes, compila los estilos y calcula 
 
 La ficha estable es `/gatuno-station/`. Durante el desarrollo muestra el arte del juego y enlaza a la tripulación. Mantén fuera del sitio los APK de pruebas y los archivos privados.
 
-1. Antes del lanzamiento, contrasta el texto y las imágenes con la versión final. Prepara la política de privacidad específica del juego y enlázala desde la ficha y el índice de privacidad. Comprueba el contacto de soporte.
+1. Antes del lanzamiento, contrasta el texto y las imágenes con la versión final. Revisa la política de privacidad con la lista de comprobación que sigue y comprueba el contacto de soporte.
 2. Una vez que la ficha pública de Google Play abra sin invitación, incorpora su enlace a `gatuno-station/index.html`. Actualiza el estado en esa página, en `apps/index.html` y en el capítulo final de `index.html`, incluidos los metadatos.
 3. En `tests/site.spec.mjs`, sustituye la comprobación de «En desarrollo» y ausencia de descarga por una prueba del enlace oficial. Conserva las comprobaciones de navegación y visibilidad.
 4. Ejecuta `npm run check` y revisa el recorrido desde la portada hasta la tienda en un teléfono Android y en Full HD.
+
+### Privacidad de Gatuno Station
+
+La URL para el juego y Play Console es [https://aikristian.com/gatuno-station/privacidad/](https://aikristian.com/gatuno-station/privacidad/). La fuente está en `gatuno-station/privacidad/index.html`. La ficha y el índice de políticas enlazan a esa misma página.
+
+La revisión de la versión 0.13.0-prealpha corresponde a [gatuno-station en de7c8bb](https://github.com/aiKristian/gatuno-station/tree/de7c8bb/game). El APK de prueba usa un identificador terminado en `.bench`. Su manifiesto no solicita permisos y desactiva la copia de seguridad de Android. Los archivos de respaldo del propio juego se guardan dentro de la aplicación. Estas observaciones se limitan a la compilación de prueba.
+
+Antes de enviar una versión a Google Play, completa estas comprobaciones.
+
+- [ ] Contrastar el perfil y los respaldos en `game/persistencia/`, las misiones y la fecha local en `game/app/`, el audio en `game/audio/mezclador.gd` y los cambios en cada modo de juego.
+- [ ] Revisar permisos, SDK, servicios de red, publicidad, compras y copias de seguridad en el AAB de producción y en una instalación de prueba. Verificar el borrado de datos en un dispositivo de prueba sin partidas que se quieran conservar.
+- [ ] Comprobar que la URL pública abre sin inicio de sesión desde el navegador y que se puede acceder a la política desde la pantalla Información del juego. Probar el botón de privacidad y el regreso a la cabina sin perder la partida.
+- [ ] Completar la declaración de Seguridad de los datos con las prácticas de la versión que se distribuirá, incluidos los SDK. Distinguir el tratamiento que se limita al dispositivo del correo que el usuario envía voluntariamente. Si se añaden servicios que transmiten datos, revisar la política, su fecha y la declaración antes del despliegue.
+
+Consultar las guías de Google Play sobre [datos de usuario](https://support.google.com/googleplay/android-developer/answer/10144311?hl=es) y [Seguridad de los datos](https://support.google.com/googleplay/android-developer/answer/10787469?hl=es).
 
 ## Validación y entrega
 
