@@ -18,6 +18,7 @@
 @source '../index.html';
 @source '../trayectoria/index.html';
 @source '../apps/**/*.html';
+@source '../gatuno-station/**/*.html';
 @source '../swipe-gallery-ai/**/*.html';
 @source '../kimg/**/*.html';
 @source '../404.html';

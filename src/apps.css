@@ -14,53 +14,160 @@
 }
 
 .catalog-intro {
-  padding-block: clamp(3rem, 5vw, 6rem) 0;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 56% 1fr;
+  gap: 4%;
+  padding-block: clamp(2.5rem, 4vw, 4.5rem);
+}
+
+.gallery-page .catalog-intro h1 {
+  margin: 0 0 0.25em;
+  font-size: min(6vw, 6.2rem);
 }
 
 .catalog-intro h1 + p {
-  max-width: 44rem;
+  max-width: 42ch;
+  font-size: clamp(1rem, 1.25vw, 1.35rem);
+}
+
+.app-catalog, .game-crew ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 5rem);
+  margin-bottom: 3rem;
 }
 
 .app-feature {
-  margin: clamp(2.2rem, 4vw, 5rem) 0;
-  display: grid;
-  grid-template-columns: 44% 1fr;
-  align-items: center;
-  gap: 6%;
-  padding-block: clamp(2rem, 3.5vw, 4rem);
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  height: 100%;
 }
 
 .app-feature .story-frame {
   --tilt: -1.5deg;
   --accent: #95f1db;
+
+  align-self: center;
+  margin: 1rem 0 2.25rem;
+}
+
+.app-catalog li:nth-child(2) .story-frame {
+  --tilt: 1.5deg;
+  --accent: #ff986f;
 }
 
 .app-feature img {
   height: auto;
-  aspect-ratio: 1.15;
-  width: 100%;
+  aspect-ratio: 1.65;
   object-fit: cover;
-  object-position: center 10%;
+  object-position: center 45%;
 }
 
-.app-feature img.app-logo {
-  aspect-ratio: 1;
-  object-fit: contain;
-  object-position: center;
-  background: #d0b4e4;
+.game-status {
+  position: absolute;
+  bottom: 8%;
+  left: -2%;
+  padding: 0.3rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 2px solid var(--ink);
+  background: #95f1db;
+  box-shadow: 3px 3px var(--ink);
+}
+
+.app-feature .story-label {
+  font-size: clamp(0.8rem, 1vw, 1rem);
 }
 
 .app-feature h2 {
-  margin-block: 1rem;
-}
-
-.app-feature:hover .story-link {
-  background: #481986;
+  margin-block: 0.7rem 1rem;
+  font-size: clamp(1.8rem, 2.35vw, 2.5rem);
 }
 
 .app-feature .story-link {
-  margin-top: 1.5rem;
+  margin-top: auto;
+  color: var(--violet);
+  font-size: 1.1rem;
+  padding-top: 1.35rem;
+}
+
+.app-feature:is(:hover, :focus-visible) .story-link {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.story-future p a {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  font-weight: 600;
+}
+
+.game-cover .story-frame {
+  width: min(80%, 30rem);
+}
+
+.game-cover .story-intro h1 {
+  font-size: min(5.7vw, 5.9rem);
+}
+
+.game-crew {
+  padding-block: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.game-crew ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.game-crew img {
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 1rem;
+  box-shadow: 5px 5px var(--ink);
+}
+
+.game-crew h3 {
+  font: 800 clamp(1.1rem, 2vw, 1.6rem)/1.25 "Plus Jakarta Sans", sans-serif;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.game-crew p:not(.story-label) {
+  color: var(--copy);
+}
+
+@media (width < 1024px) {
+  .app-catalog {
+    grid-template-columns: 1fr;
+  }
+
+  .app-feature {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    column-gap: 6%;
+  }
+
+  .app-feature .story-frame {
+    grid-row: 1 / 5;
+    margin: 0;
+  }
+
+  .app-feature .story-link {
+    justify-self: start;
+  }
+
+  .app-feature img {
+    aspect-ratio: 1.25;
+  }
+
+  .game-crew ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 5vw;
+  }
 }
 
 .app-feature p:not(.story-label),
@@ -221,6 +328,27 @@
   font-weight: 700;
 }
 
+.capture-link {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  text-align: center;
+  cursor: zoom-in;
+}
+
+.capture-link span {
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--violet);
+  font-weight: 600;
+}
+
+.gallery-page details img[width="1280"] {
+  width: 100%;
+  border-radius: 0.4rem;
+}
+
 .gallery-page details img {
   width: min(100%, 17rem);
   margin: 1rem auto;
@@ -286,16 +414,44 @@
     font-size: min(12.6vw, 5.8rem);
   }
 
-  .gallery-page .catalog-intro h1 {
-    font-size: min(9.65vw, 4.6rem);
+  .catalog-intro {
+    display: block;
+    padding-block: 2rem;
   }
 
-  .app-feature, .app-cover, .app-guide ol {
+  .gallery-page .catalog-intro h1, .game-cover .story-intro h1 {
+    font-size: min(11vw, 4.6rem);
+    margin-bottom: 0.65em;
+  }
+
+  .game-crew p:not(.story-label) {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .game-cover .story-frame {
+    width: min(86%, 22rem);
+  }
+
+  .app-catalog {
+    margin-inline: auto;
+    max-width: 30rem;
+  }
+
+  .app-feature .story-frame {
+    margin-bottom: 1.75rem;
+  }
+
+  .app-feature img {
+    aspect-ratio: 1.6;
+  }
+
+  .app-cover, .app-guide ol {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .app-feature {
-    gap: 2rem;
+    display: flex;
   }
 
   .app-cover {

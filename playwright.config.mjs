@@ -14,6 +14,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'movil', use: { viewport: { width: 375, height: 812 } } },
+    { name: 'full-hd', use: { viewport: { width: 1920, height: 1080 } } },
     { name: 'escritorio', use: { viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {

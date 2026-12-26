@@ -22,10 +22,10 @@ La vista previa sirve únicamente `dist/` en la dirección local que muestra la 
 | Cambio | Fuente |
 | --- | --- |
 | Presentación y capítulos | `index.html` |
-| Enlaces y encabezados de las cinco páginas | `src/headers.mjs` |
+| Enlaces y encabezados compartidos | `src/headers.mjs` |
 | Yelmo del guardián | `logo-aik.svg` |
 | Estilos de portada, navegación y movimiento | `src/historia.css`, `src/navigation.css`, `src/motion.css` |
-| Catálogo y fichas | `apps/index.html`, `swipe-gallery-ai/`, `kimg/`, `src/apps.css` |
+| Catálogo y fichas | `apps/index.html`, `swipe-gallery-ai/`, `kimg/`, `gatuno-station/`, `src/apps.css` |
 | Trayectoria profesional | `trayectoria/index.html` y `src/trayectoria.css` |
 | Tema, entradas y rutas de Tailwind | `src/input.css` y `src/cv-input.css` |
 | CV y certificados | HTML del CV, `style.css`, `script.js` y `certificaciones/` |
@@ -37,9 +37,18 @@ El proceso genera los íconos, copia las fuentes, compila los estilos y calcula 
 ## Incorporar otra herramienta
 
 1. Crea su página en una carpeta propia, con el bloque de encabezado de una ficha existente. Actualiza título, descripción, enlace canónico, contacto y privacidad.
-2. Registra la ruta en `src/headers.mjs`. Agrega la tarjeta en `apps/index.html`, la dirección en `sitemap.xml` y la página en `tests/site.spec.mjs`.
+2. Registra la ruta en `src/headers.mjs`. Agrega la tarjeta en `apps/index.html`, la dirección en `sitemap.xml` y la página en `tests/site.spec.mjs` y `tests/build.test.mjs`.
 3. Si la carpeta es nueva, inclúyela en las rutas de Tailwind, HTMLHint y la exportación de recursos. La lista de archivos públicos está en `scripts/export-site.mjs`.
 4. Ejecuta `npm run check` y prueba el nuevo recorrido desde el catálogo.
+
+## Lanzamiento de Gatuno Station
+
+La ficha estable es `/gatuno-station/`. Durante el desarrollo muestra el arte del juego y enlaza a la tripulación. Mantén fuera del sitio los APK de pruebas y los archivos privados.
+
+1. Antes del lanzamiento, contrasta el texto y las imágenes con la versión final. Prepara la política de privacidad específica del juego y enlázala desde la ficha y el índice de privacidad. Comprueba el contacto de soporte.
+2. Una vez que la ficha pública de Google Play abra sin invitación, incorpora su enlace a `gatuno-station/index.html`. Actualiza el estado en esa página, en `apps/index.html` y en el capítulo final de `index.html`, incluidos los metadatos.
+3. En `tests/site.spec.mjs`, sustituye la comprobación de «En desarrollo» y ausencia de descarga por una prueba del enlace oficial. Conserva las comprobaciones de navegación y visibilidad.
+4. Ejecuta `npm run check` y revisa el recorrido desde la portada hasta la tienda en un teléfono Android y en Full HD.
 
 ## Validación y entrega
 

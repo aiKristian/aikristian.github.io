@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/', '/apps/', '/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/', '/trayectoria/'];
+const pages = ['/', '/apps/', '/gatuno-station/', '/privacidad/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/', '/trayectoria/'];
 
 test('El énfasis de la portada comparte la segunda línea con «nuevo por»', async ({ page }) => {
   await page.goto('/');
@@ -148,7 +148,7 @@ test('El catálogo, la app y su política mantienen la navegación de la portada
   await page.goto('/');
   const colors = () => page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
   const paper = await colors();
-  for (const path of ['/apps/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/']) {
+  for (const path of ['/apps/', '/gatuno-station/', '/swipe-gallery-ai/', '/swipe-gallery-ai/privacidad/', '/kimg/', '/kimg/privacidad/']) {
     await page.goto(path);
     expect(await colors()).toBe(paper);
     await page.evaluate(() => document.fonts.ready);
@@ -169,4 +169,34 @@ test('El índice de privacidad enlaza la política de Swipe Gallery AI', async (
   await page.getByRole('link', { name: 'Leer la política de Swipe Gallery AI' }).click();
   await expect(page).toHaveURL('/swipe-gallery-ai/privacidad/');
   await expect(page.locator('main')).toContainText('privacidad@aikristian.com');
+});
+
+test('El catálogo muestra los tres proyectos y permite explorar el juego sin descarga', async ({ page }) => {
+  await page.goto('/apps/');
+  await page.evaluate(() => document.fonts.ready);
+  const cards = page.locator('.app-feature');
+  await expect(cards).toHaveCount(3);
+  for (const card of await cards.all()) {
+    await card.locator('img').evaluate(img => img.decode());
+    if (page.viewportSize().width === 1920) await expect(card).toBeInViewport({ ratio: 1 });
+  }
+  const game = cards.filter({ hasText: 'Gatuno Station' });
+  await expect(game).toContainText('En desarrollo');
+  await game.click();
+  await expect(page).toHaveURL('/gatuno-station/');
+  await expect(page.locator('main')).toContainText('En desarrollo');
+  await expect(page.locator('a[download], a[href*="play.google.com"], a[href$=".apk"]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Conoce a los gatos' }).click();
+  await expect(page.locator('#tripulacion li')).toHaveCount(4);
+  await expect(page.locator('#tripulacion h2')).toBeInViewport();
+});
+
+test('Kimg abre la captura original desde su guía', async ({ page }) => {
+  await page.goto('/kimg/');
+  await page.getByText('Ver dashboard', { exact: true }).click();
+  const link = page.getByRole('link', { name: /Ampliar captura/ });
+  const src = await link.locator('img').getAttribute('src');
+  await expect(link).toHaveAttribute('href', src);
+  await link.click();
+  await expect(page).toHaveURL(src);
 });
