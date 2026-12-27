@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const cards = [
   ['inicio', 'Siempre hay algo', 'nuevo por descubrir.', 'Mi historia y mis creaciones', ['historia/guardian']],
-  ['apps', 'Mis', 'creaciones', 'Proyectos personales y profesionales', ['gatuno-station/cabina-e', 'historia/patagonia', 'keliviano/cover']],
+  ['apps', 'Mis', 'creaciones', 'Productos, ideas y trabajo profesional', ['gatuno-station/cabina-e', 'historia/patagonia', 'keliviano/cover']],
   ['gatuno-station', 'Gatuno', 'Station', 'Android · En desarrollo', ['gatuno-station/radio']],
   ['swipe-gallery-ai', 'Swipe Gallery', 'AI', 'Android · En desarrollo', ['historia/patagonia']],
   ['keliviano', 'Keliviano', '', 'WordPress · En desarrollo', ['keliviano/cover']],
