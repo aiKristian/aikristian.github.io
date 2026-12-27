@@ -292,6 +292,11 @@
   letter-spacing: 0.1em;
 }
 
+.story-label.story-alias {
+  text-transform: none;
+  letter-spacing: 0.025em;
+}
+
 .story-label::before {
   content: "";
   background: var(--peach);

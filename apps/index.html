@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#c2bbd3" />
     <title>Mis creaciones | aiKristiaN</title>
-    <meta name="description" content="Conoce Gatuno Station, Swipe Gallery AI y Keliviano, mis proyectos para Android y WordPress." />
+    <meta name="description" content="Conoce mis proyectos personales, mis ideas para negocios y los sitios que he creado para clientes." />
+    <!-- social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="aiKristiaN" />
+    <meta property="og:url" content="https://aikristian.com/apps/" />
+    <meta property="og:title" content="Mis creaciones | aiKristiaN" />
+    <meta property="og:description" content="Conoce mis proyectos personales, mis ideas para negocios y los sitios que he creado para clientes." />
+    <meta property="og:image" content="https://aikristian.com/images/compartir/apps.jpg?v=4dc9df5306cc" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mis creaciones | aiKristiaN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mis creaciones | aiKristiaN" />
+    <meta name="twitter:description" content="Conoce mis proyectos personales, mis ideas para negocios y los sitios que he creado para clientes." />
+    <meta name="twitter:image" content="https://aikristian.com/images/compartir/apps.jpg?v=4dc9df5306cc" />
+    <meta name="twitter:image:alt" content="Mis creaciones | aiKristiaN" />
+    <!-- /social -->
     <link rel="canonical" href="https://aikristian.com/apps/" />
     <link rel="icon" href="/logo-aik.svg?v=08a2541eb844" type="image/svg+xml" />
     <link rel="preload" href="/files/anton-latin-400-normal.woff2?v=d0fa07ff63dd" as="font" type="font/woff2" crossorigin="" />
-    <link rel="stylesheet" href="/portfolio.css?v=b89af55e3715" />
+    <link rel="stylesheet" href="/portfolio.css?v=625cd428edf3" />
     <script src="/portfolio.js?v=bd30614b264f" defer></script>
   </head>
   <body class="story gallery-page">
@@ -37,19 +55,24 @@
     <main id="contenido">
       <header class="story-intro catalog-intro">
         <h1><span>Mis <em>creaciones</em></span></h1>
-        <p>Del álbum de fotos de mi teléfono a una cabina en el espacio. Aquí reúno las herramientas y los juegos que voy creando.</p>
+        <p>Algunas ideas nacen de lo que me pasa a mí. Otras, de escuchar cómo trabaja alguien y pensar juntos qué podríamos hacer más fácil.</p>
       </header>
-      <ul class="app-catalog">
+      <nav class="catalog-links" aria-label="Secciones de mis creaciones">
+        <a href="#destacados">Personales</a>
+        <a href="#servicios">Negocios</a>
+        <a href="#trabajo">Profesional</a>
+      </nav>
+      <ul class="app-catalog" id="destacados" aria-label="Proyectos personales destacados">
         <li>
           <a class="app-feature" href="/gatuno-station/">
             <div class="story-frame">
               <img src="/images/gatuno-station/cabina-e.webp?v=9728f70a3220" width="720" height="900" alt="" />
               <svg viewBox="0 0 80 80" aria-hidden="true"><use href="/images/historia/destellos.svg?v=831144391661#chapter-stars" /></svg>
-              <span class="game-status">En desarrollo</span>
+              <span class="project-status">En desarrollo</span>
             </div>
             <p class="story-label">Android · Juego</p>
             <h2>Gatuno Station</h2>
-            <p>Gira las piezas y lleva la señal hasta la antena en la cabina espacial de DJ Gaturno.</p>
+            <p>Cinco juegos, 288 niveles y los susurros ronroneantes de DJ Gaturno en su cabina espacial.</p>
             <span class="story-link">Conocer el juego <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" /></svg></span>
           </a>
         </li>
@@ -58,6 +81,7 @@
             <div class="story-frame">
               <img src="/images/historia/patagonia.webp?v=977563bd0f4d" width="820" height="1025" alt="" />
               <svg viewBox="0 0 80 80" aria-hidden="true"><use href="/images/historia/destellos.svg?v=831144391661#chapter-stars" /></svg>
+              <span class="project-status">En desarrollo</span>
             </div>
             <p class="story-label">Android · Fotografía</p>
             <h2>Swipe Gallery AI</h2>
@@ -70,6 +94,7 @@
             <div class="story-frame">
               <img src="/images/keliviano/cover.webp?v=be02397dd55a" width="820" height="1025" alt="" />
               <svg viewBox="0 0 80 80" aria-hidden="true"><use href="/images/historia/destellos.svg?v=831144391661#chapter-stars" /></svg>
+              <span class="project-status">En desarrollo</span>
             </div>
             <p class="story-label">WordPress · Imágenes</p>
             <h2>Keliviano</h2>
@@ -78,6 +103,92 @@
           </a>
         </li>
       </ul>
+      <section class="project-group" id="proyectos" aria-labelledby="titulo-proyectos">
+        <h2 id="titulo-proyectos">Más proyectos <em>personales</em></h2>
+        <p>Entre una boleta que está por vencer y una partida que quiero volver a mirar, también aparecen ideas.</p>
+        <ul>
+          <li>
+            <p class="story-label">Android</p>
+            <h3>Miauvisa</h3>
+            <p>Lexa y Gaturno te ayudan a encontrar fechas de vencimiento en boletas y contratos y a recordar tus pagos. Todo en tu teléfono.</p>
+            <span class="project-status">En desarrollo</span>
+          </li>
+          <li>
+            <p class="story-label">Videojuegos</p>
+            <h3>PoderAge</h3>
+            <p>Una herramienta para revisar partidas de Age of Empires II: Definitive Edition y descubrir qué practicar en la próxima.</p>
+            <span class="project-status">En desarrollo</span>
+          </li>
+        </ul>
+      </section>
+      <section class="project-group" id="servicios" aria-labelledby="titulo-servicios">
+        <h2 id="titulo-servicios">Ideas para <em>negocios</em></h2>
+        <p>Antes pensaba en una aplicación para cada rubro. Ahora me pregunto qué tienen en común. Tal vez una misma herramienta pueda servirle a más de un negocio. Por ahora son ideas y quiero contrastarlas con quienes viven estos problemas.</p>
+        <ul>
+          <li>
+            <p class="story-label">Atención al público</p>
+            <h3>¿Qué cambió hoy?</h3>
+            <p>En una barbería se libera una hora. En un salón de belleza cambia la agenda del equipo. En un restaurante se agota un plato. ¿Cómo se entera el cliente a tiempo?</p>
+          </li>
+          <li>
+            <p class="story-label">Servicios y construcción</p>
+            <h3>¿En qué quedó el trabajo?</h3>
+            <p>Entre una visita técnica y el cobro hay presupuestos, acuerdos y cambios. Me interesa saber cómo se organizan en terreno y qué se pierde entre los mensajes de una obra.</p>
+          </li>
+          <li>
+            <p class="story-label">Vehículos y remates</p>
+            <h3>¿Cuánto cuesta realmente ese auto?</h3>
+            <p>Antes de ofertar, ¿cómo revisas si el auto ya pasó por otro remate? Después de comprarlo, ¿cómo sumas los repuestos y las reparaciones para saber cuánto invertiste?</p>
+          </li>
+        </ul>
+        <aside class="catalog-contact">
+          <p><strong>¿Qué tarea te quita tiempo?</strong> Cuéntame cómo la resuelves hoy y qué te gustaría cambiar.</p>
+          <a class="story-link" href="mailto:contacto@aikristian.com?subject=Ideas%20para%20negocios">Escríbeme ↗</a>
+        </aside>
+      </section>
+      <section class="project-group" id="trabajo" aria-labelledby="titulo-trabajo">
+        <h2 id="titulo-trabajo">Trabajo <em>profesional</em></h2>
+        <article class="own-site">
+          <img src="/images/proyectos/syntia.webp?v=66c6548b9bc5" width="800" height="600" alt="" loading="lazy" />
+          <div>
+            <p class="story-label">Iniciativa propia</p>
+            <h3>SyntIA</h3>
+            <p>Mi proyecto de consultoría en protección de datos. En SyntIA combinamos el trabajo legal y tecnológico para ayudar a las empresas a entender cómo usan los datos y qué necesitan mejorar.</p>
+            <a class="story-link" href="https://syntia.cl/">Visitar SyntIA ↗</a>
+          </div>
+        </article>
+        <h3 class="client-heading" id="freelance">Proyectos freelance</h3>
+        <ul class="work-sites">
+          <li>
+            <img src="/images/proyectos/velarium.webp?v=8635ba448b63" width="900" height="500" alt="" loading="lazy" />
+            <p class="story-label">Diseño y arquitectura</p>
+            <h4>Velarium</h4>
+            <p>Desarrollé un sitio en WordPress para explorar toldos a medida y solicitar cotizaciones para hogares y empresas.</p>
+            <a class="story-link" href="https://velarium.cl/" aria-label="Visitar sitio de Velarium">Visitar sitio ↗</a>
+          </li>
+          <li>
+            <img src="/images/proyectos/total-trust-law.webp?v=50d1483b02a0" width="900" height="500" alt="" loading="lazy" />
+            <p class="story-label">Estudio jurídico</p>
+            <h4>Total Trust Law</h4>
+            <p>Desarrollé la web del estudio jurídico para que sus visitantes puedan conocer al equipo, explorar las áreas de práctica y hacer una consulta.</p>
+            <a class="story-link" href="https://www.ttlchile.cl/" aria-label="Visitar sitio de Total Trust Law">Visitar sitio ↗</a>
+          </li>
+          <li>
+            <img src="/images/proyectos/buscador-agricola.webp?v=8caf501d489d" width="900" height="500" alt="" loading="lazy" />
+            <p class="story-label">Catálogo agrícola</p>
+            <h4>Buscador Agrícola</h4>
+            <p>Un buscador para filtrar insumos, servicios y terrenos por región y contactar directamente a quienes los ofrecen.</p>
+            <a class="story-link" href="https://buscadoragricola.cl/" aria-label="Visitar sitio de Buscador Agrícola">Visitar sitio ↗</a>
+          </li>
+          <li>
+            <img src="/images/proyectos/laboral-abogados.webp?v=bfc4b04117cb" width="900" height="500" alt="" loading="lazy" />
+            <p class="story-label">Derecho laboral</p>
+            <h4>Laboral Abogados</h4>
+            <p>Una web para que trabajadores y empresas puedan identificar la asesoría laboral que necesitan y contactar al estudio.</p>
+            <a class="story-link" href="https://www.laboralabogados.cl/" aria-label="Visitar sitio de Laboral Abogados">Visitar sitio ↗</a>
+          </li>
+        </ul>
+      </section>
     </main>
     <footer class="gallery-footer"><a href="/">Volver al inicio</a><a href="/privacidad/">Privacidad</a><a href="/#contact">Contacto</a></footer>
   </body>

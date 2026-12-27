@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "build:brand": "node scripts/render-brand.mjs",
+    "build:cards": "node scripts/render-cards.mjs",
     "build:fonts": "node scripts/copy-fonts.mjs",
     "build:css": "tailwindcss -i ./src/input.css -o ./portfolio.css --minify && tailwindcss -i ./src/cv-input.css -o ./cv.css --minify",
     "build": "npm run build:icons && npm run build:fonts && npm run build:css && npm run build:pages && npm run export:site",

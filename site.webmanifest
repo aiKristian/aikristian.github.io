@@ -1,7 +1,7 @@
 {
-  "name": "aiKristiaN — Cristian Gómez",
-  "short_name": "Cristian Gómez",
-  "description": "Mi historia, mis pasiones y las herramientas que voy creando.",
+  "name": "aiKristiaN",
+  "short_name": "aiKristiaN",
+  "description": "Mi historia, mis pasiones y mis proyectos en desarrollo.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#cac5d9",

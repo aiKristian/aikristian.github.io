@@ -249,6 +249,21 @@
   font-size: clamp(1rem, 1.24vw, 1.35rem);
 }
 
+.gs-picker .gs-mode {
+  color: var(--violet);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
+.gs-picker [data-caption] a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
 .gs-picker .gs-controls {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -268,7 +283,7 @@
   isolation: isolate;
   touch-action: pan-y pinch-zoom;
   width: 100%;
-  aspect-ratio: 1.5;
+  aspect-ratio: 1.7;
 }
 
 .gs-devices::before {
@@ -300,7 +315,7 @@
 
 .gs-devices img {
   grid-area: 1 / 1;
-  width: 29%;
+  width: 32%;
   border: clamp(4px, 0.48vw, 9px) solid var(--ink);
   border-radius: 11% / 5%;
   box-shadow: 0 0 0 2px #9c89ae, 0 0 0 4px var(--ink), 0 1.2rem 1.6rem #46164c47;
@@ -313,11 +328,11 @@
 }
 
 .gs-devices img:nth-of-type(2):not([data-position]), .gs-devices img[data-position="right"] {
-  transform: translateX(93%) rotate(12deg) scale(0.83);
+  transform: translateX(85%) rotate(12deg) scale(0.83);
 }
 
 .gs-devices img:nth-of-type(3):not([data-position]), .gs-devices img[data-position="left"] {
-  transform: translateX(-93%) rotate(-12deg) scale(0.83);
+  transform: translateX(-85%) rotate(-12deg) scale(0.83);
 }
 
 .gs-devices img:is([data-position="left"], [data-position="right"]) {
@@ -534,6 +549,8 @@
   }
 
   .gs-games {
+    padding-block: 2.5rem;
+    scroll-margin-top: 0;
     display: flex;
     flex-direction: column;
     gap: 1.8rem;
@@ -553,7 +570,7 @@
   }
 
   .gs-devices {
-    width: min(135%, 38rem);
+    width: min(130%, 38rem);
   }
 
   .gs-planet {
@@ -566,7 +583,7 @@
     display: none;
   }
 
-  .gs-picker p {
+  .gs-picker p:not(.gs-mode) {
     margin: 0 auto 1.25rem;
     min-height: 5.1em;
   }

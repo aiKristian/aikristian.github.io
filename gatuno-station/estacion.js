@@ -1,4 +1,4 @@
-// Sin JavaScript la portada es estática y se pueden leer las tres guías.
+// Sin JavaScript la portada es estática y se pueden leer todas las guías.
 for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const slides = [...carousel.querySelectorAll('[data-slide]')];
   const captions = carousel.querySelectorAll('[data-caption]');
@@ -14,7 +14,10 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     slides.forEach((slide, i) => {
       if (phones) {
         const offset = (i - current + slides.length) % slides.length;
-        slide.dataset.position = ['center', 'right', 'left'][offset];
+        // Solo la captura activa y sus dos vecinas ocupan el escenario.
+        slide.hidden = offset > 1 && offset < slides.length - 1;
+        if (slide.hidden) delete slide.dataset.position;
+        else slide.dataset.position = offset === 0 ? 'center' : offset === 1 ? 'right' : 'left';
       } else {
         slide.hidden = i !== current;
       }

@@ -45,6 +45,8 @@ El proceso genera los íconos, copia las fuentes, compila los estilos y calcula 
 
 La ficha estable es `/gatuno-station/`. Durante el desarrollo muestra el arte del juego y enlaza a la tripulación. Mantén fuera del sitio los APK de pruebas y los archivos privados.
 
+La RC5 se probó en Moto G53. Las capturas web provienen de la ficha comercial con el perfil ficticio Nova. Los cuatro juegos con campaña tienen 72 niveles cada uno (288 en total). Bloques orbitales es una partida libre aparte. Usa el nombre público Gatunoku.
+
 1. Antes del lanzamiento, contrasta el texto y las imágenes con la versión final. Revisa la política de privacidad con la lista de comprobación que sigue y comprueba el contacto de soporte.
 2. Una vez que la ficha pública de Google Play abra sin invitación, incorpora su enlace a `gatuno-station/index.html`. Actualiza el estado en esa página, en `apps/index.html` y en el capítulo final de `index.html`, incluidos los metadatos.
 3. En `tests/site.spec.mjs`, sustituye la comprobación de «En desarrollo» y ausencia de descarga por una prueba del enlace oficial. Conserva las comprobaciones de navegación y visibilidad.
@@ -74,3 +76,7 @@ Consultar las guías de Google Play sobre [datos de usuario](https://support.goo
 - Para otro proveedor, publica el contenido de `dist/` en la raíz del dominio con soporte para `index.html` por directorio y la página `404.html`. Configura el dominio en el proveedor. Si cambia, revisa las URL canónicas, los metadatos, el mapa del sitio, robots y los enlaces registrados en Google Play.
 
 **Privacidad del CV.** El CV y sus certificados se incluyen para mantener los enlaces existentes. La etiqueta `noindex` pide a los buscadores que no indexen la página, pero cualquier persona con el enlace puede abrirla. Si se requiere acceso restringido, hay que retirarlos de las rutas públicas y alojarlos con autenticación.
+
+### Vistas previas al compartir
+
+La portada, el catálogo y las tres fichas generan los metadatos de Open Graph y X a partir del título, la descripción y la URL canónica. Si cambias las ilustraciones o los textos impresos en las tarjetas, actualiza `scripts/render-cards.mjs` y ejecuta `npm run build:cards` con Chromium de Playwright instalado. Después ejecuta `npm run build` y guarda también los JPEG generados en `images/compartir/`. Cada imagen cambia de versión al cambiar su contenido. Las plataformas pueden conservar la vista previa anterior hasta que vuelvan a consultar la página publicada.

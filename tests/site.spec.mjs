@@ -171,11 +171,22 @@ test('El índice de privacidad enlaza la política de Swipe Gallery AI', async (
   await expect(page.locator('main')).toContainText('privacidad@aikristian.com');
 });
 
-test('El catálogo muestra los tres proyectos y permite explorar el juego sin descarga', async ({ page }) => {
+test('El catálogo separa las creaciones propias de los encargos y permite explorar el juego sin descarga', async ({ page }) => {
   await page.goto('/apps/');
   await page.evaluate(() => document.fonts.ready);
   const cards = page.locator('.app-feature');
   await expect(cards).toHaveCount(3);
+  await expect(page.locator('#destacados .project-status, #proyectos .project-status')).toHaveText(Array(5).fill('En desarrollo'));
+  const ideas = page.locator('#servicios');
+  await expect(ideas.locator('h2')).toHaveText('Ideas para negocios');
+  await expect(ideas.locator('.project-status')).toHaveCount(0);
+  await expect(ideas).not.toContainText('En desarrollo');
+  await expect(ideas.locator('a')).toHaveAttribute('href', /^mailto:contacto@aikristian\.com/);
+  await expect(page.locator('#trabajo .project-status')).toHaveCount(0);
+  await expect(page.locator('.own-site a')).toHaveAttribute('href', 'https://syntia.cl/');
+  expect(await page.locator('.work-sites a').evaluateAll(links => links.map(a => a.hostname).sort())).toEqual([
+    'buscadoragricola.cl', 'velarium.cl', 'www.laboralabogados.cl', 'www.ttlchile.cl',
+  ]);
   for (const card of await cards.all()) {
     await card.locator('img').evaluate(img => img.decode());
     if (page.viewportSize().width === 1920) await expect(card).toBeInViewport({ ratio: 1 });
@@ -201,27 +212,38 @@ test('Keliviano abre la captura original desde su guía', async ({ page }) => {
   await expect(page).toHaveURL(src);
 });
 
-test('Gatuno Station permite recorrer las escenas y los tres puzles', async ({ page }) => {
+test('Gatuno Station permite recorrer las escenas y los cinco juegos de RC5', async ({ page }) => {
   await page.goto('/gatuno-station/');
   await page.getByRole('button', { name: 'Escena anterior' }).click();
-  await expect(page.getByText('Tu guía en órbita')).toBeVisible();
+  await expect(page.getByText('¿Quién pidió un ronroneo?')).toBeVisible();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByText('Radio de Medianoche')).toBeVisible();
   await page.getByRole('link', { name: 'Explorar los juegos' }).click();
   const next = page.getByRole('button', { name: 'Juego siguiente' });
-  for (const game of ['Sort Streak', 'Tidy Room', 'Signal Beats']) {
+  await expect(page.locator('.gs-intro')).toContainText('288 niveles');
+  const games = ['Signal Beats', 'Sort Streak', 'Tidy Room', 'Gatunoku', 'Bloques orbitales'];
+  for (const [index, game] of games.entries()) {
+    const active = page.locator('.gs-picker [data-caption]:visible');
+    await expect(active.locator('h3')).toHaveText(game);
+    await expect(active.locator('.gs-mode')).toHaveText(index < 4 ? 'Campaña · 72 niveles' : 'Partida libre');
+    await expect(page.locator('[data-count]')).toHaveText(`0${index + 1} / 05`);
+    await expect(page.locator('.gs-devices img:visible')).toHaveCount(3);
+    const image = page.locator('[data-position="center"]');
+    await expect(image).toHaveAttribute('alt', new RegExp(game));
+    await expect(active.locator('a')).toHaveAttribute('href', await image.getAttribute('src'));
+    await image.evaluate(img => img.decode());
     await next.click();
-    await expect(page.getByRole('heading', { name: game })).toBeVisible();
-    await expect(page.locator('[data-position="center"]')).toHaveAttribute('alt', new RegExp(game));
   }
+  await expect(page.locator('[data-count]')).toHaveText('01 / 05');
   await page.keyboard.press('ArrowLeft');
-  await expect(page.getByRole('heading', { name: 'Tidy Room' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bloques orbitales' })).toBeVisible();
 });
 
-test('Sin JavaScript las instrucciones de los tres juegos siguen disponibles', async ({ browser, baseURL }) => {
+test('Sin JavaScript las instrucciones de los cinco juegos siguen disponibles', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto('/gatuno-station/');
-  await expect(page.locator('#juegos h3:visible')).toHaveCount(3);
+  await expect(page.locator('#juegos h3:visible')).toHaveCount(5);
+  await expect(page.locator('#juegos a:visible')).toHaveCount(5);
   await expect(page.locator('.gs-controls:visible')).toHaveCount(0);
   await page.close();
 });

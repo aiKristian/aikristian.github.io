@@ -27,3 +27,17 @@ test('La versión del logo cambia solo al modificar el SVG y coincide en todas l
   for (const page of pages) assert.equal(logoVersion(page), logoVersion('index.html'));
   assert.equal(JSON.parse(read('site.webmanifest')).icons.find(icon => icon.type === 'image/svg+xml').src, logoVersion('index.html'));
 });
+
+test('Las vistas previas de las páginas principales usan sus propias imágenes versionadas', () => {
+  for (const page of ['inicio', 'apps', 'gatuno-station', 'swipe-gallery-ai', 'keliviano']) {
+    const path = page === 'inicio' ? '' : page + '/';
+    const html = readFileSync(path + 'index.html', 'utf8');
+    const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(html.includes('property="og:url" content="https://aikristian.com/' + path + '"'));
+    assert.ok(html.includes('name="twitter:image" content="' + image + '"'));
+    const url = new URL(image);
+    assert.equal(url.origin + url.pathname, 'https://aikristian.com/images/compartir/' + page + '.jpg');
+    assert.match(url.search, /^\?v=[a-f0-9]+$/);
+    assert.ok(readFileSync('.' + url.pathname).length > 0);
+  }
+});

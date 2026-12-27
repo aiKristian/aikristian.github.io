@@ -18,7 +18,7 @@
   align-items: center;
   grid-template-columns: 56% 1fr;
   gap: 4%;
-  padding-block: clamp(2.5rem, 4vw, 4.5rem);
+  padding-block: clamp(2.5rem, 4vw, 4.5rem) 1.6rem;
 }
 
 .gallery-page .catalog-intro h1 {
@@ -65,7 +65,7 @@
   object-position: center 45%;
 }
 
-.game-status {
+.app-feature .project-status {
   position: absolute;
   bottom: 8%;
   left: -2%;
@@ -412,5 +412,194 @@
 
   .photo-stack {
     width: min(61%, 17rem);
+  }
+}
+
+.catalog-links, .app-cover .story-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.story .catalog-links {
+  margin-bottom: 1.6rem;
+  gap: 0.4rem 2rem;
+  color: var(--violet);
+  font-weight: 700;
+}
+
+.catalog-links a {
+  padding-block: 0.6rem;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+#destacados {
+  scroll-margin-top: 7rem;
+}
+
+.project-group {
+  padding-block: clamp(2rem, 4vw, 4rem);
+  border-top: 1px solid var(--line);
+}
+
+.gallery-page .project-group h2 {
+  font: 400 clamp(2rem, 4vw, 4rem)/1.23 Anton, sans-serif;
+  letter-spacing: -0.015em;
+  margin-top: 0;
+  transform: skewX(-7deg);
+  width: fit-content;
+  margin-bottom: 1rem;
+}
+
+.project-group p:not(.story-label) {
+  color: var(--copy);
+  max-width: 60ch;
+}
+
+.project-group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.project-group li {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.85rem;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+  box-shadow: 4px 5px var(--ink);
+  background: #e4def0;
+}
+
+.project-group .story-label {
+  font-size: 0.82rem;
+}
+
+.project-group :is(h3, h4) {
+  font: 800 clamp(1.25rem, 1.6vw, 1.65rem) "Plus Jakarta Sans", sans-serif;
+  line-height: 1.2;
+}
+
+.project-group .project-status, .app-cover .project-status {
+  margin-top: auto;
+  padding: 0.25rem 0.7rem;
+  border-radius: 1rem;
+  background: #95f1db;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.project-group h2 em {
+  display: inline-block;
+  font: 400 0.9em Knewave, cursive;
+  transform: skewX(7deg) rotate(-2deg);
+}
+
+@media (width >= 1024px) {
+  #servicios ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.catalog-contact, .own-site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+}
+
+.catalog-contact {
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+  background: #a4efdb;
+}
+
+.own-site {
+  margin-block: 2rem 3.5rem;
+  background: var(--ink);
+  color: white;
+  justify-content: start;
+}
+
+.own-site img {
+  width: min(35%, 25rem);
+  aspect-ratio: 2;
+  object-fit: cover;
+  border-radius: 0.65rem;
+}
+
+.project-group .own-site p {
+  color: #eee6ff;
+  margin-block: 0.6rem;
+}
+
+.project-group .own-site a {
+  color: #95f1db;
+  outline-color: #95f1db;
+}
+
+@media (width < 768px) {
+  .own-site {
+    flex-direction: column;
+  }
+
+  .own-site img {
+    width: 100%;
+  }
+}
+
+.project-group .story-link {
+  margin-top: auto;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.project-group .client-heading {
+  margin-top: 3rem;
+  scroll-margin-top: 7rem;
+}
+
+@media (768px <= width < 1440px) {
+  .project-group .work-sites {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.work-sites img {
+  height: auto;
+  object-position: top;
+  width: 100%;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+  border-radius: 0.65rem;
+  border: 2px solid var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+@media (width < 768px) {
+  .story .catalog-links {
+    font-size: min(4vw, 0.95rem);
+    column-gap: 3.5vw;
+  }
+
+  .app-cover .story-label img {
+    width: 2.3rem;
+  }
+
+  .app-cover .story-label::before {
+    display: none;
   }
 }
