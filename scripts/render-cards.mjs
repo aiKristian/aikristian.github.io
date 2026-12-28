@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const cards = [
   ['inicio', 'Siempre hay algo', 'nuevo por descubrir.', 'Mi historia y mis creaciones', ['historia/guardian']],
-  ['apps', 'Mis', 'creaciones', 'Productos, ideas y trabajo profesional', ['gatuno-station/cabina-e', 'historia/patagonia', 'keliviano/cover']],
+  ['apps', 'Mis', 'creaciones', 'Productos, ideas y trabajo profesional', ['proyectos/miauvisa', 'proyectos/poderage', 'proyectos/mori-paws']],
   ['gatuno-station', 'Gatuno', 'Station', 'Android · En desarrollo', ['gatuno-station/radio']],
   ['swipe-gallery-ai', 'Swipe Gallery', 'AI', 'Android · En desarrollo', ['historia/patagonia']],
   ['keliviano', 'Keliviano', '', 'WordPress · En desarrollo', ['keliviano/cover']],
@@ -31,6 +31,9 @@ try {
         aside {position:absolute;inset:0 0 0 39%;display:flex;mask-image:linear-gradient(90deg,transparent,black 28%)}
         aside img {object-fit:cover;min-width:0;flex:1}
         .inicio aside img {object-position:50% top}
+        .apps aside img:first-child {object-position:25% center}
+        .apps aside img:nth-child(2) {object-position:77% center}
+        .apps aside img:last-child {object-position:55% center}
         .apps footer {font-size:24px} .apps aside {left:48%;mask-image:none;transform:skewX(-6deg);right:-4%;gap:8px}
         main {position:absolute;inset:0 auto 0 62px;display:flex;flex-direction:column;justify-content:space-between;padding:60px 0}
         header {display:flex;align-items:center;gap:14px;font-size:40px;letter-spacing:-2px;transform:skewX(-9deg)}

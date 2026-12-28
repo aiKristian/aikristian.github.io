@@ -109,24 +109,14 @@
   object-position: 77% center;
 }
 
-@media (1024px <= width < 1600px) {
+@media (width >= 1750px) {
   .app-catalog {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.8vw;
   }
 
-  .app-catalog li {
-    grid-column: span 2;
-  }
-
-  .app-catalog li:nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-}
-
-@media (width >= 1600px) {
-  .app-catalog {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 2.2vw;
+  .app-feature p:not(.story-label) {
+    font-size: 1.05rem;
   }
 
   .app-feature h2 {
@@ -134,7 +124,13 @@
   }
 
   .app-feature .story-label {
+    gap: 0.4rem;
     font-size: 0.8rem;
+    letter-spacing: 0.045em;
+  }
+
+  .app-feature .story-label::before {
+    width: 1.25rem;
   }
 
   .app-feature img {

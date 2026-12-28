@@ -175,11 +175,15 @@ test('El catálogo separa las creaciones propias de los encargos y permite explo
   await page.goto('/apps/');
   await page.evaluate(() => document.fonts.ready);
   const cards = page.locator('.app-feature');
-  await expect(cards.locator('h2')).toHaveText(['Gatuno Station', 'Swipe Gallery AI', 'Keliviano', 'Miauvisa', 'PoderAge']);
-  for (const product of ['Miauvisa', 'PoderAge']) {
-    await expect(cards.filter({ hasText: product })).toHaveAttribute('href', 'mailto:contacto@aikristian.com?subject=Consulta%20sobre%20' + product);
+  await expect(cards.locator('h2')).toHaveText(['Gatuno Station', 'Swipe Gallery AI', 'Keliviano', 'MiAuvisa', 'PoderAge', 'Mori Paws']);
+  for (const product of ['MiAuvisa', 'PoderAge', 'Mori Paws']) {
+    await expect(cards.filter({ hasText: product })).toHaveAttribute('href', 'mailto:contacto@aikristian.com?subject=Consulta%20sobre%20' + encodeURIComponent(product));
   }
-  await expect(cards.locator('.project-status')).toHaveText(Array(5).fill('En desarrollo'));
+  await expect(cards.locator('.project-status')).toHaveText(Array(6).fill('En desarrollo'));
+  await expect(cards.filter({ hasText: 'MiAuvisa' })).toContainText('boletas');
+  await expect(page.locator('#poderage')).toContainText('economía');
+  await expect(page.locator('#mori-paws')).toContainText('Shopify');
+  await expect(page.locator('a[href*="myshopify.com"]')).toHaveCount(0);
   const ideas = page.locator('#servicios');
   await expect(ideas.locator('h2')).toHaveText('Ideas para negocios');
   await expect(ideas.locator('.project-status')).toHaveCount(0);
